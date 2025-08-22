@@ -1,0 +1,22 @@
+Metadata-Version: 2.2
+Name: SmartTextileGlove
+Version: 1.0.0
+Summary: SmartTextileGlove: Stretchable Smart Textile Gloves for Dynamic Tracking of Articulated Hands
+Home-page: https://github.com/arvintashakori/SmartTextileGlove/
+Author: Arvin Tashakori
+Author-email: arvin@ece.ubc.ca
+License: All rights reserved for Arvin Tashakori 2022-2023
+Requires-Python: >=3.9
+Requires-Dist: matplotlib==3.2.0
+Requires-Dist: numpy==1.23.4
+Requires-Dist: pandas==1.2.4
+Requires-Dist: scikit_learn==1.1.3
+Requires-Dist: seaborn==0.11.1
+Requires-Dist: torch==1.9.1+cu102
+Dynamic: author
+Dynamic: author-email
+Dynamic: home-page
+Dynamic: license
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary

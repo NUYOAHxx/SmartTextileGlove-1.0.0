@@ -1,0 +1,7 @@
+README.md
+setup.py
+SmartTextileGlove.egg-info/PKG-INFO
+SmartTextileGlove.egg-info/SOURCES.txt
+SmartTextileGlove.egg-info/dependency_links.txt
+SmartTextileGlove.egg-info/requires.txt
+SmartTextileGlove.egg-info/top_level.txt
