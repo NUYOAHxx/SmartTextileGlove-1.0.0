@@ -892,11 +892,21 @@ void saadc_callback(nrf_drv_saadc_evt_t const * p_event)
 										 (uint16_t)numBytesToSend+2);
 					}while(err_code == NRF_ERROR_RESOURCES);
 
+					/* Mirror the same packet over UART so PC serial tools can receive it. */
+					for (uint16_t b = 0; b < (uint16_t)numBytesToSend+2; b++)
+					{
+						while (app_uart_put((uint8_t)strTemp[b]) == NRF_ERROR_BUSY) {}
+					}
+
 					strncpy(strTemp, "", sizeof(strTemp));
 					// uint32_t sending1Packet = nrf_drv_timer_capture(&p_timer, NRF_TIMER_CC_CHANNEL0);
 					// nrf_drv_timer_disable(&p_timer);
 					
 				}
+				/* Add newline so Python's readline() can return a full frame */
+				while (app_uart_put('
+') == NRF_ERROR_BUSY) {}
+
 				avgCount = 0;
 				memset(sensResBuf, 0, sizeof(sensResBuf));
 				memset(stringResistance, 0, sizeof(stringResistance));
