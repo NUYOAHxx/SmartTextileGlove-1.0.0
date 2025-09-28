@@ -1,17 +1,30 @@
+"""
+程序用途：32通道电阻记录器
+这是一个使用PyQtGraph库开发的实时电阻传感器数据可视化和记录程序。
+程序通过串口从微控制器接收32通道电阻传感器数据，并以图形化界面显示选定传感器块的实时电阻变化曲线。
+同时程序会将所有传感器数据记录到CSV文件中，用于后续分析。
+
+主要功能：
+1. 实时显示选定传感器块（0-3块）的8个传感器电阻变化曲线
+2. 支持动态切换显示不同的传感器块
+3. 自动检测JLink串口设备
+4. 将所有传感器数据以CSV格式记录到文件
+5. 提供实时数值显示和曲线跟踪箭头
+"""
+
 from pyqtgraph.Qt import QtGui, QtCore
 import numpy as np
 import pyqtgraph as pg
-from pyqtgraph.ptime import time
 import serial
 import atexit
 import time
 import serial.tools.list_ports
 import os
 
-# *** Which sensor block do you want to plot? ***
-# Set sensor_block_used = 0 for sensors @ pin 4 to pin 15
-# Set sensor_block_used = 1 for sensors @ pin 16 to pin 27
-# Set sensor_block_used = 2 for sensors @ pin 28 to pin 33
+# *** 选择要绘制的传感器块 ***
+# 设置 sensor_block_used = 0 用于引脚 4 到引脚 15 的传感器
+# 设置 sensor_block_used = 1 用于引脚 16 到引脚 27 的传感器
+# 设置 sensor_block_used = 2 用于引脚 28 到引脚 33 的传感器
 sensor_block_used = 0
 com_port_string = 'COM6'
 ports = list(serial.tools.list_ports.comports())
@@ -25,7 +38,7 @@ iscorrect_maping = True
 #com_port_string = '/dev/cu.usbmodem1411'
 baud_rate = 1000000
 com_timeout = 3.0
-# Change this file path to your directory! Prints the csv file to this directory too
+# 修改此文件路径到您的目录！同时也会将CSV文件打印到此目录
 file_string = os.path.dirname(os.path.realpath('32ChResistanceLogger.py'))
 #file_string = 'C:\\Documents\\GitHub\\texavie\\Python Scripts\\PythonGrapher\\'
 #file_string = 'C:\\Users\\Admin\\Documents\\GitHub\\texavie\\Python Scripts\\PythonGrapher'
@@ -33,8 +46,8 @@ file_string = os.path.dirname(os.path.realpath('32ChResistanceLogger.py'))
 
 isFirstInit = True
 
-# MAPPING PCB SENSORS TO SERIAL OUTPUT INDECES (0 means there's currently no sensor at the PCB pin):
-# Sensor block 0 (Mux D)
+# 映射PCB传感器到串口输出索引 (0表示当前PCB引脚上没有传感器)：
+# 传感器块 0 (Mux D)
 if iscorrect_maping == True:
     sensorPin0 = 3
     sensorPin1 = 7
@@ -45,7 +58,7 @@ if iscorrect_maping == True:
     sensorPin6 = 23   # F5
     sensorPin7 = 19
     #sensorPin8 = 0   # GND pin
-    # Sensor block 1 (Mux C)
+    # 传感器块 1 (Mux C)
     sensorPin9 =  2
     sensorPin10 = 6   # E7
     sensorPin11 = 10  # E6
@@ -54,9 +67,9 @@ if iscorrect_maping == True:
     sensorPin14 = 26  # D7
     sensorPin15 = 22  # D6
     sensorPin16 = 18  # D5
-    # Sensor block 2 (Mux B)
+    # 传感器块 2 (Mux B)
     sensorPin17 = 16  # G3
-    sensorPin18 = 20  # Not connected to a sensor
+    sensorPin18 = 20  # 未连接到传感器
     sensorPin19 = 24  # F4
     sensorPin20 = 28  # F3
     sensorPin21 = 12  # F2
@@ -64,13 +77,13 @@ if iscorrect_maping == True:
     sensorPin23 =  4   # D3
     sensorPin24 =  0   # D2
     #sensorPin25 = 0  # GND pin
-    # Sensor block 3 (Mux A)
+    # 传感器块 3 (Mux A)
     sensorPin26 = 17
     sensorPin27 = 21  # C4
     sensorPin28 = 25  # C3
     sensorPin29 = 29  # C2
     sensorPin30 = 13  # C1
-    sensorPin31 = 9   # Not connected to a sensor
+    sensorPin31 = 9   # 未连接到传感器
     sensorPin32 = 5   # A4
     sensorPin33 = 1   # A3
 else:
@@ -83,7 +96,7 @@ else:
     sensorPin6 = 24   # F5
     sensorPin7 = 20
     #sensorPin8 = 0   # GND pin
-    # Sensor block 1 (Mux C)
+    # 传感器块 1 (Mux C)
     sensorPin9 = 3#2
     sensorPin10 = 7 #6   # E7
     sensorPin11 = 11#10  # E6
@@ -92,9 +105,9 @@ else:
     sensorPin14 = 27#26  # D7
     sensorPin15 = 23#22  # D6
     sensorPin16 = 19#18  # D5
-    # Sensor block 2 (Mux B)
+    # 传感器块 2 (Mux B)
     sensorPin17 = 17#16  # G3
-    sensorPin18 = 21#20  # Not connected to a sensor
+    sensorPin18 = 21#20  # 未连接到传感器
     sensorPin19 = 25#24  # F4
     sensorPin20 = 29#28  # F3
     sensorPin21 = 13#12  # F2
@@ -102,13 +115,13 @@ else:
     sensorPin23 = 5#4   # D3
     sensorPin24 = 1#0   # D2
     #sensorPin25 = 0  # GND pin
-    # Sensor block 3 (Mux A)
+    # 传感器块 3 (Mux A)
     sensorPin26 = 18#17
     sensorPin27 = 22#21  # C4
     sensorPin28 = 26#25  # C3
     sensorPin29 = 30#29  # C2
     sensorPin30 = 14#13  # C1
-    sensorPin31 = 10#9   # Not connected to a sensor
+    sensorPin31 = 10#9   # 未连接到传感器
     sensorPin32 = 6#5   # A4
     sensorPin33 = 2#1   # A3
 
@@ -125,7 +138,7 @@ win.setWindowTitle('pyqtgraph example: Plotting')
 
 pg.setConfigOptions(antialias=True)
 
-if (sensor_block_used == 0): # SENSORS @ PINS 0-7
+if (sensor_block_used == 0): # 引脚 0-7 的传感器
     p1 = win.addPlot(title="Sensor @ pin 0")
     p2 = win.addPlot(title="Sensor @ pin 1")
     p3 = win.addPlot(title="Sensor @ pin 2")
@@ -138,7 +151,7 @@ if (sensor_block_used == 0): # SENSORS @ PINS 0-7
     p8 = win.addPlot(title="Sensor @ pin 7")
     #p9 = win.addLayout(row=3, col=2)
 
-elif (sensor_block_used == 1): # SENSORS @ PINS 9-16
+elif (sensor_block_used == 1): # 引脚 9-16 的传感器
     p1 = win.addPlot(title="Sensor @ pin 9")
     p2 = win.addPlot(title="Sensor @ pin 10")
     p3 = win.addPlot(title="Sensor @ pin 11")
@@ -150,7 +163,7 @@ elif (sensor_block_used == 1): # SENSORS @ PINS 9-16
     p7 = win.addPlot(title="Sensor @ pin 15")
     p8 = win.addPlot(title="Sensor @ pin 16")
 
-elif (sensor_block_used == 2): # SENSORS @ PINS 17-24
+elif (sensor_block_used == 2): # 引脚 17-24 的传感器
     p1 = win.addPlot(title="Sensor @ pin 17")
     p2 = win.addPlot(title="Sensor @ pin 18")
     p3 = win.addPlot(title="Sensor @ pin 19")
@@ -162,7 +175,7 @@ elif (sensor_block_used == 2): # SENSORS @ PINS 17-24
     p7 = win.addPlot(title="Sensor @ pin 23")
     p8 = win.addPlot(title="Sensor @ pin 24")
 
-elif (sensor_block_used == 3): # SENSORS @ PINS 26-33
+elif (sensor_block_used == 3): # 引脚 26-33 的传感器
     p1 = win.addPlot(title="Sensor @ pin 26")
     p2 = win.addPlot(title="Sensor @ pin 27")
     p3 = win.addPlot(title="Sensor @ pin 28")
@@ -371,7 +384,7 @@ raw = serial.Serial(com_port_string, baud_rate, timeout = com_timeout)
 
 ptr = 0
 
-#Opening of the CSV File	
+#打开CSV文件	
 resistance_file_name = file_string+file_name+'.csv'
 resistance_file = open(resistance_file_name, 'w')
 resistance_file.write("Time Stamp")
@@ -445,7 +458,7 @@ def exit_handler():
     print("closed")
     #print 'My application is ending!'
 atexit.register(exit_handler)
-#-------------------------------------Plotting Function-----------------------------------
+#-------------------------------------绘图函数-----------------------------------
 def update1():
     global curve1, curve2, curve3, curve4, curve5, curve6, curve7, curve8, \
            curvePoint1, curvePoint2, curvePoint3, curvePoint4, curvePoint5, curvePoint6, \
@@ -454,14 +467,14 @@ def update1():
            ptr, sensor_block_used
 
     try:
-    	serialLine = raw.readline()
+        serialLine = raw.readline()
     except serial.SerialException as e:
-	    print(str(e))
+        print(str(e))
 
     bytesToString = serialLine.decode()
     resistanceArray = bytesToString.split(',')
 
-    if sensor_block_used == 0: # SENSORS @ PINS 4-15
+    if sensor_block_used == 0: # 引脚 4-15 的传感器
         ch0.append(float(resistanceArray[sensorPin0]))
         ch1.append(float(resistanceArray[sensorPin1]))
         ch2.append(float(resistanceArray[sensorPin2]))
@@ -471,7 +484,7 @@ def update1():
         ch6.append(float(resistanceArray[sensorPin6]))
         ch7.append(float(resistanceArray[sensorPin7]))
 
-    elif sensor_block_used == 1: # SENSORS @ PINS 16-27
+    elif sensor_block_used == 1: # 引脚 16-27 的传感器
         ch0.append(float(resistanceArray[sensorPin9]))
         ch1.append(float(resistanceArray[sensorPin10]))
         ch2.append(float(resistanceArray[sensorPin11]))
@@ -481,7 +494,7 @@ def update1():
         ch6.append(float(resistanceArray[sensorPin15]))
         ch7.append(float(resistanceArray[sensorPin16]))
 
-    elif sensor_block_used == 2: # SENSORS @ PINS 28-33
+    elif sensor_block_used == 2: # 引脚 28-33 的传感器
         ch0.append(float(resistanceArray[sensorPin17]))
         ch1.append(float(resistanceArray[sensorPin18]))
         ch2.append(float(resistanceArray[sensorPin19]))
@@ -491,7 +504,7 @@ def update1():
         ch6.append(float(resistanceArray[sensorPin23]))
         ch7.append(float(resistanceArray[sensorPin24]))
 
-    elif sensor_block_used == 3: # SENSORS @ PINS 28-33
+    elif sensor_block_used == 3: # 引脚 28-33 的传感器
         ch0.append(float(resistanceArray[sensorPin26]))
         ch1.append(float(resistanceArray[sensorPin27]))
         ch2.append(float(resistanceArray[sensorPin28]))
@@ -570,7 +583,7 @@ flag = 0
 #LUT value
 displayvalue = 0
 
-#-------------------------------------Calculation and Logging Function-----------------------------------
+#-------------------------------------计算和记录函数-----------------------------------
 def update2():
     global displayvalue, flag
     

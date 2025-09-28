@@ -4,8 +4,14 @@ from vpython import *
 import numpy as np
 import math
 
-# Usage: connecting to peripheral device to visualize quaternion
-# will pop-out a web browser with the visualizations
+# 用途：四元数可视化程序
+# 本程序通过蓝牙BLE连接外围设备，实时接收BNO055传感器的四元数数据
+# 使用vpython库进行3D可视化，在浏览器中显示设备的实时姿态和方向
+# 主要功能包括：
+# 1. 连接指定MAC地址的BLE设备
+# 2. 订阅BNO055特征值通知获取四元数数据
+# 3. 将四元数转换为欧拉角（滚转、俯仰、偏航）
+# 4. 实时更新3D场景中的箭头和物体模型以反映设备姿态
 
 address = "EC:4D:A4:2A:DC:7D"
 ADC_CHAR_UUID = "d3091401-b0f3-11ea-b3de-0242ac130004"

@@ -1,3 +1,13 @@
+"""
+数据接收与导出程序
+用途：从Firestore数据库读取用户设备传感器数据，导出为CSV文件并生成可视化图表
+主要功能：
+1. 连接Firestore数据库
+2. 根据用户邮箱和设备类型查询数据
+3. 选择会话并导出传感器数据
+4. 生成数据可视化图表
+"""
+
 import firebase_admin
 from firebase_admin import credentials, firestore
 import sys
@@ -9,68 +19,68 @@ from matplotlib.pyplot import figure
 import pandas as pd
 
 if __name__ == "__main__":
-    # Connect to firestore database
+    # 连接到Firestore数据库
     cred = credentials.Certificate("")
     firebase_admin.initialize_app(cred, {
         "" : ""
     })
     db = firestore.client()
 
-    # device must be specified by the user. Example: knee_brace
+    # 设备类型必须由用户指定，例如：knee_brace
     device_type = sys.argv[1] if len(sys.argv) > 1 else ""
     if not device_type:
-        print("Error: No device provided")
+        print("错误：未提供设备类型")
         sys.exit()
 
-
+    # 获取用户邮箱
     user_email = sys.argv[2] if len(sys.argv) > 2 else ""
     if not user_email:
-        print("Error: No email provided")
+        print("错误：未提供邮箱")
         sys.exit()
 
-    # Perform look up for given user
+    # 根据邮箱查找用户
     user_doc = db.collection("users").where("email", "==", user_email).get()
     if len(user_doc) == 0:
-        print("Error: No user with given email")
+        print("错误：找不到该邮箱对应的用户")
         sys.exit()
 
-    # Perform look up for sessionIds of given user
+    # 查找用户的会话ID
     sessions = user_doc[0].to_dict()["sessions"]
     if len(sessions) == 0:
-        print("Error: No sessions associated with given account")
+        print("错误：该账户没有关联的会话")
         sys.exit()
 
+    # 查找用户注册的设备
     user_devices = user_doc[0].to_dict()["devices"]
     if len(user_devices) == 0:
-        print("Error: No devices registered with given user")
+        print("错误：该用户没有注册任何设备")
         sys.exit()
 
-    # Show sessions to pick from
+    # 显示可供选择的会话
     i = 0
-    print("Select session to export:")
+    print("请选择要导出的会话：")
     for session in sessions:
-        print(f"{i}: {session['sessionId']} Timestamp: {session['timestamp'].astimezone()}")
+        print(f"{i}: {session['sessionId']} 时间戳: {session['timestamp'].astimezone()}")
         i += 1
 
-    # User selects a session or sessions to export
+    # 用户选择一个或多个会话进行导出
     input_valid = False
     selections = []
     while not input_valid:
         selection = input()
-        # Range based selection Ex: 0-2
-        # Note: inclusive with starting and ending values
+        # 范围选择，例如：0-2（包含起始和结束值）
         if "-" in selection:
             indices = selection.replace(" ", "").split("-")
             indices = list(map(int, indices))
             if indices[1] < indices[0]:
-                print("Error: Enter a valid range")
+                print("错误：请输入有效的范围")
             selections = []
             for i in range(int(indices[0]), int(indices[1]) + 1):
                 selections.append(str(i))
-        # Comma seperated selection Ex: 0, 1, 2
+        # 逗号分隔选择，例如：0, 1, 2
         elif "," in selection:
             selections = selection.replace(" ", "").split(",")
-        # Single value selection Ex: 0
+        # 单个值选择，例如：0
         else:
             selections = [selection.replace(" ", "")]
 
@@ -79,42 +89,44 @@ if __name__ == "__main__":
             if selection.isdigit() and int(selection) in range(len(sessions)):
                 valid_inputs += 1
         if len(selections) == 0:
-            print("Enter a valid range")
+            print("请输入有效的范围")
         elif valid_inputs == len(selections):
             input_valid = True
         else:
-            print("Error: Enter a valid session index")
+            print("错误：请输入有效的会话索引")
 
+    # 获取用户设备的左右映射关系
     device_side_mapping = user_doc[0].to_dict()["devices"]
     if len(device_side_mapping) == 0:
-        print("Error: No devices registered to user")
+        print("错误：用户没有注册任何设备")
 
-    # Regex for data error in db
-    # TODO: remove this after fixing database
+    # 用于修复数据库中数据错误的正则表达式
+    # TODO: 修复数据库后移除此项
     bad_sensor_id_re = re.compile("P\w*O")
 
     """
-    Start reading the data for each session and store inside a dictionary where key = sensorID, value = data from each sensor.
-    This dictionary is created for each device (left and right) and inserted into the array data_by_devices.
-    A dictionary ensures that we can append the data from subsequent bins to the same sensor rather than overwriting it.
+    开始读取每个会话的数据并存储在字典中，键=sensorID，值=每个传感器的数据
+    为每个设备（左和右）创建此字典并插入到data_by_devices数组中
+    字典确保我们可以将后续数据箱的数据追加到同一个传感器，而不是覆盖它
     
-    Below is an example of this array:
+    以下是该数组的示例：
     [
         { "Time": [], "P1": [], ... },
         { "Time": [], "P1": [], ... }
     ]
     
-    The device and movement IDs are also collected in their own arrays for generating the csv file name later on.
+    设备和运动ID也收集在各自的数组中，用于后续生成CSV文件名
     """
 
-    device_ids = []
-    movement_ids = []
-    data_by_devices = []
+    device_ids = []  # 存储设备ID
+    movement_ids = []  # 存储运动ID
+    data_by_devices = []  # 存储每个设备的数据字典
     for selection in selections:
+        # 按binId顺序读取传感器数据
         for document in db.collection("data_by_sensor").where("sessionId", "==", sessions[int(selection)]["sessionId"]).order_by("binId").stream():
             doc_dict = document.to_dict()
 
-            # If this is a new device, add the id to the device_ids array and append a new dictionary to the data_by_devices array
+            # 如果是新设备，将ID添加到device_ids数组并在data_by_devices数组中追加新字典
             device_id = doc_dict["deviceId"]
             if device_id not in device_ids:
                 device_ids.append(device_id)
@@ -123,18 +135,18 @@ if __name__ == "__main__":
 
             device_index = device_ids.index(device_id)
             
-            # If this is a new movement, add the id to the movement_ids array
+            # 如果是新运动，将ID添加到movement_ids数组
             movement_id = doc_dict["movementId"]
             if movement_id not in movement_ids[device_index]:
                 movement_ids[device_index] = movement_id
 
-            # replaces specifics occurences of capital O with 0
-            # TODO: remove this after fixing database
+            # 将特定出现的大写O替换为0
+            # TODO: 修复数据库后移除此项
             sensor_id = doc_dict["sensorId"]
             if bad_sensor_id_re.match(sensor_id):
                 sensor_id = sensor_id.replace("O", "0")
             
-            # Select the dictionary for the current device
+            # 选择当前设备的字典
             data_by_sensor = data_by_devices[device_index]
 
             if sensor_id == "Time":
@@ -146,10 +158,11 @@ if __name__ == "__main__":
                 data_by_sensor[sensor_id] = doc_dict["values"]
 
         if data_by_devices == []:
-            print("No data for this session" + " Session Index: " + selection)
+            print("该会话没有数据" + " 会话索引: " + selection)
 
+        # 为每个设备生成CSV文件和图表
         for i in range(len(data_by_devices)):
-            # Get the necessary ids and names and generate the file name for the csv file
+            # 获取必要的ID和名称，生成CSV文件名
             device_id = device_ids[i]
             movement_id = movement_ids[i]
             current_session = sessions[int(selection)]
@@ -161,34 +174,36 @@ if __name__ == "__main__":
                 file_name += device_side_mapping[device_id] + "-"
                 side = device_side_mapping[device_id]
 
+            # 获取会话中的运动数据
             movements = db.collection("sessions").document(session_id).get().to_dict()["movements"]
             movement_data = dict()
             for movement in movements:
                 movement_data[movement["name"]] = movement["startTime"].astimezone()
 
+            # 获取设备信息
             device = db.collection("devices").document(device_id).get()
 
             file_name += device_type + "-" + device_id + "-" + session_id + ".csv"
             file_name = file_name.replace(" ", "")
 
             """
-            Now iterate through the entries in the dictionary for the current device and create a 2D array.
-            To ensure the correct order, we first get the list of sensors under each device.
-            Then for each sensor in this ordered list, we get the corresponding value inside the dictionary and append it to the 2D array.
+            现在遍历当前设备字典中的条目并创建2D数组
+            为确保正确的顺序，我们首先获取每个设备下的传感器列表
+            然后对于此有序列表中的每个传感器，我们获取字典中对应的值并将其附加到2D数组中
 
-            Below is an example of this 2D array:
+            以下是此2D数组的示例：
             [
-                [<entry 1 from Time>, <entry 2 from Time>, ...]
-                [<entry 1 from P1>, <entry 2 from P1>, ...]
-                [<entry 1 from P2>, <entry 2 from P2>, ...]
+                [<Time的第1个条目>, <Time的第2个条目>, ...]
+                [<P1的第1个条目>, <P1的第2个条目>, ...]
+                [<P2的第1个条目>, <P2的第2个条目>, ...]
             ]
             
-            This matrix can then be transposed using the zip() function to create the csv file.
+            然后可以使用zip()函数转置此矩阵以创建CSV文件
             """
 
             sensors = device.to_dict()["sensors"] if device.exists else []
             if len(sensors) == 0:
-                print("No sensors found!")
+                print("未找到传感器！")
             
             device_data = data_by_devices[i]
             sensor_data_mat = []
@@ -198,14 +213,15 @@ if __name__ == "__main__":
 
             rows = zip(*sensor_data_mat)
 
+            # 写入CSV文件
             with open(file_name, "w", newline="") as f:
                 writer = csv.writer(f)
                 writer.writerow(sensors)
                 writer.writerows(rows)
 
-            print(f"File successfully created for index:{selection} deviceId:{device_id} deviceType:{device_type} sessionId:{session_id} movementId:{movement_id}")
+            print(f"文件创建成功 - 索引:{selection} 设备ID:{device_id} 设备类型:{device_type} 会话ID:{session_id} 运动ID:{movement_id}")
 
-            # Create the plot
+            # 创建图表
             figure(figsize=(20, 10), dpi=80)
             data = pd.read_csv(file_name)
             start = data_by_sensor["Time"][0]

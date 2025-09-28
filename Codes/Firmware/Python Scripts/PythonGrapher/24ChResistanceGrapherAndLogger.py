@@ -1,7 +1,13 @@
+"""
+程序用途：24通道电阻图表绘制与日志记录器
+这是一个使用PyQtGraph和Python串口通信的应用程序，用于实时监控和记录来自微控制器的24个传感器通道的电阻值。
+程序通过串口从硬件设备接收电阻数据，并将其绘制在实时更新的图表上，同时将所有传感器数据记录到CSV文件中。
+用户可以通过下拉菜单选择不同的传感器块（引脚4-15、16-27、28-33）来查看不同的传感器组。
+"""
+
 from pyqtgraph.Qt import QtGui, QtCore
 import numpy as np
 import pyqtgraph as pg
-from pyqtgraph.ptime import time
 import serial
 import atexit
 import time
@@ -16,6 +22,7 @@ isFirstInit = True
 
 
 # MAPPING PCB SENSORS TO SERIAL OUTPUT INDECES (0 means there's currently no sensor at the PCB pin):
+# 将PCB传感器引脚映射到串口输出索引（0表示当前PCB引脚上没有传感器）：
 sensorPin2 = 7
 sensorPin3 = 4
 sensorPin4 = 1
@@ -228,6 +235,7 @@ ch6 = [0]
 ch7 = [0]
 
 ## Set up an animated arrow and text that track the curve
+# 设置动画箭头和跟踪曲线的文本
 curvePoint1 = pg.CurvePoint(curve1)
 p1.addItem(curvePoint1)
 text1 = pg.TextItem("text1", anchor=(0.75, 0.0), color='k')
@@ -293,6 +301,7 @@ raw = serial.Serial('COM4', 1000000)
 ptr = 0
 
 #Opening of the CSV File	
+# 打开CSV文件进行数据记录
 resistance_file_name = file_string+file_name+'.csv'
 resistance_file = open(resistance_file_name, 'w')
 resistance_file.write("Time Stamp")
@@ -349,17 +358,17 @@ def exit_handler():
     #print 'My application is ending!'
 atexit.register(exit_handler)
 #-------------------------------------Plotting Function-----------------------------------
+# 绘图更新函数
 def update1():
     global curve1, curve2, curve3, curve4, curve5, curve6, curve7, curve8, \
            curvePoint1, curvePoint2, curvePoint3, curvePoint4, curvePoint5, curvePoint6, \
            curvePoint7, curvePoint8, \
            ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7,\
            ptr, SENSOR_BLOCK_USED
-
     try:
-    	serialLine = raw.readline()
+        serialLine = raw.readline()
     except serial.SerialException as e:
-	    print(str(e))
+        print(str(e))
 
     bytesToString = serialLine.decode()
     resistanceArray = bytesToString.split(',')
@@ -464,6 +473,7 @@ flag = 0
 displayvalue = 0
 
 #-------------------------------------Calculation and Logging Function-----------------------------------
+# 计算和日志记录函数
 def update2():
     global displayvalue, flag
     

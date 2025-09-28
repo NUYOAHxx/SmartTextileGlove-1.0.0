@@ -1,7 +1,11 @@
+
+# 这个程序用于通过串口读取32通道传感器数据（主要是电阻值），使用PyQtGraph实时绘制多个传感器的电阻变化曲线。
+# 程序支持选择不同的传感器块（0-3），每个块包含8个传感器通道。显示实时电阻值、百分比变化，并为机器学习模型计算相关统计量。
+# 界面包含下拉菜单切换传感器块，图形显示带箭头和文本标签的实时曲线。数据通过串口从JLink设备读取，波特率1Mbps。
+
 from pyqtgraph.Qt import QtGui, QtCore
 import numpy as np
 import pyqtgraph as pg
-from pyqtgraph.ptime import time
 import serial
 import atexit
 import time
@@ -164,6 +168,7 @@ elif (sensor_block_used == 3): # SENSORS @ PINS 26-33
     p8 = win.addPlot(title="Sensor @ pin 33")
 
 def selectionchange (i):
+    # 切换传感器块的函数，更新图表标题和数据
     global sensor_block_used, ptr, curve1, curve2, curve3, curve4, curve5, curve6, curve7, \
            ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, isFirstInit
     sensor_block_used = i
@@ -433,8 +438,11 @@ s5 = 0.0
 s6 = 0.0
 s7 = 0.0
 
+u0 = 0.0
+
 
 def exit_handler():
+    # 程序退出时关闭串口和文件
     global resistance_file
     resistance_file.close()
     print("closed")
@@ -442,6 +450,7 @@ def exit_handler():
 atexit.register(exit_handler)
 #-------------------------------------Plotting Function-----------------------------------
 def update():
+    # 更新函数：读取串口数据，计算基线电阻，更新图形曲线和文本标签，计算百分比变化
     global curve1, curve2, curve3, curve4, curve5, curve6, curve7, curve8, \
            curvePoint1, curvePoint2, curvePoint3, curvePoint4, curvePoint5, curvePoint6, \
            curvePoint7, curvePoint8, \
@@ -453,9 +462,9 @@ def update():
            const3, const4, const5, const6, const7, y0, y1, y2, y3, y4, y5, y6, y7, s0, s1, s2, s3, s4, s5, s6, s7
 
     try:
-    	serialLine = raw.readline()
+        serialLine = raw.readline()
     except serial.SerialException as e:
-	    print(str(e))
+        print(str(e))
 
     bytesToString = serialLine.decode()
     resistanceArray = bytesToString.split(',')

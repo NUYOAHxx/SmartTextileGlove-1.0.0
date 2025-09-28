@@ -1,11 +1,17 @@
+"""
+程序用途：Texavie电阻绘图器
+这是一个用于可视化Texavie手势识别手套传感器电阻值的Python程序。
+程序通过串口读取传感器数据，在实时图表中显示多个传感器的电阻变化，
+同时进行手势识别（握拳、拳头、竖拇指、指点、捏合），并将数据记录到CSV文件。
+"""
+
 from pyqtgraph.Qt import QtGui, QtCore
 import numpy as np
 import pyqtgraph as pg
-from pyqtgraph.ptime import time
 import serial
 import time
 
-# MAPPING PCB SENSORS TO SERIAL OUTPUT INDECES (0 means there's currently no sensor at the PCB pin):
+# 将PCB传感器映射到串口输出索引（0表示当前PCB引脚上没有传感器）：
 #sensorPin0 = 0
 #sensorPin1 = 0
 #sensorPin2 = 0
@@ -41,8 +47,8 @@ sensorPin30 = 10  # C1
 sensorPin32 = 12  # A4
 sensorPin33 = 18  # A3
 
-# Change this file path to your directory!!!!!!!! make sure the six pictures are in the same directory
-#Prints the csv file to this directory too
+# 修改此文件路径到您的目录！！！！确保六张图片在同一目录中
+# 也会将CSV文件打印到此目录
 #file_string = 'C:\\Users\\Admin\\Documents\\PythonVisual\\'
 file_string = '/Users/reendael/Documents/PythonVisual/'
 file_name = str(input("Please Enter the File Name: "))
@@ -69,7 +75,7 @@ p7 = win.addPlot(title="Sensor @ pin 14 (D7)")
 p8 = win.addPlot(title="Sensor @ pin 15 (D6)")
 #win.nextRow()
 
-#--------------------------------------------------Gesture Recognition Window---------------------------------------------#
+#--------------------------------------------------手势识别窗口---------------------------------------------#
 
 
 def pic_zero():
@@ -96,9 +102,9 @@ window.setGeometry(200, 200, 900, 700)
 
 pic = QtGui.QLabel(window)
 pic.setGeometry(50, 50, 800, 600)
-#use full ABSOLUTE path to the image, not relative
+#使用完整的绝对路径到图像，不是相对路径
 pic.setPixmap(QtGui.QPixmap(file_string+'piczero.jpg'))
-#Default Picture
+#默认图片
 window.show()
 
 curve1 = p1.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
@@ -110,7 +116,7 @@ curve6 = p6.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
 curve7 = p7.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
 curve8 = p8.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
 
-# rewrite this for an iterative init?
+# 重写这个用于迭代初始化？
 p1.setLabel('left', "Resistance", units='Ohm')
 p1.setRange(yRange=[0, 320])
 p1.setRange(xRange=[0, 100])
@@ -181,7 +187,7 @@ sensor7init = [ ]
 sensor8 = [0]
 sensor8init = [ ]
 
-## Set up an animated arrow and text that track the curve
+## 设置一个跟踪曲线的动画箭头和文本
 curvePoint1 = pg.CurvePoint(curve1)
 p1.addItem(curvePoint1)
 text1 = pg.TextItem("text1", anchor=(0.75, 0.0), color='k')
@@ -243,7 +249,7 @@ raw=serial.Serial('/dev/cu.usbmodem1411', baudrate=1000000, timeout = 3.0)
 
 ptr = 0
 
-#-------------------------------------Plotting Function-----------------------------------
+#-------------------------------------绘图函数-----------------------------------
 def update1():
     global curve1, curve2, curve3, curve4, curve5, curve6, curve7, curve8, \
            curvePoint1, curvePoint2, curvePoint3, curvePoint4, curvePoint5, curvePoint6, \
@@ -329,12 +335,12 @@ def update1():
 
     #app.processEvents()
 
-#Opening of the CSV File	
+#打开CSV文件	
 resistance_file_name = file_string+file_name+'.csv'
 resistance_file = open(resistance_file_name, 'w')
 resistance_file.write("Time Stamp")
 resistance_file.write(",")
-# Displayed channels
+# 显示的通道
 resistance_file.write("sensorPin4")
 resistance_file.write(",")
 resistance_file.write("sensorPin5")
@@ -351,7 +357,7 @@ resistance_file.write("sensorPin14")
 resistance_file.write(",")
 resistance_file.write("sensorPin15")
 resistance_file.write(",")
-# Remaining Channels which are not displayed
+# 未显示的剩余通道
 resistance_file.write("sensorPin16")
 resistance_file.write(",")
 resistance_file.write("sensorPin17")
@@ -388,17 +394,17 @@ resistance_file.write("Gesture")
 resistance_file.write("\n")
 
 
-#Percent Change Values	
+#百分比变化值	
 sensor3percentage = 0
 sensor5percentage = 0
 sensor7percentage = 0
 sensor8percentage = 0
-#iteration flag	
+#迭代标志	
 flag = 0
-#LUT value
+#LUT值
 displayvalue = 0
 
-#-------------------------------------Calculation and Logging Function-----------------------------------
+#-------------------------------------计算和日志记录函数-----------------------------------
 def update2():
     global sensor3init, sensor5init, sensor7init, sensor8init, sensor3, sensor5, sensor7, sensor8, sensor3percentage, sensor5percentage,\
             sensor7percentage,sensor8percentage, sensor1, sensor2, sensor4, sensor6, sensor9, sensor10, sensor11, sensor12, displayvalue, flag
@@ -462,7 +468,7 @@ def update2():
     now = time.strftime('%d-%m-%Y %H:%M:%S')
     resistance_file.write(now)
     resistance_file.write(",")
-    # Displayed Channels
+    # 显示的通道
     resistance_file.write(resistanceValues[sensorPin4])
     resistance_file.write(",")
     resistance_file.write(resistanceValues[sensorPin5])
@@ -479,7 +485,7 @@ def update2():
     resistance_file.write(",")
     resistance_file.write(str(float(resistanceValues[sensorPin15])))
     resistance_file.write(",")
-    # Remaining Channels which are not displayed
+    # 未显示的剩余通道
     resistance_file.write(resistanceValues[sensorPin15])
     resistance_file.write(",")
     resistance_file.write(resistanceValues[sensorPin16])
@@ -506,7 +512,7 @@ def update2():
     resistance_file.write(str(float(sensor8percentage)))
     resistance_file.write(",")'''
         
-    #Grip Percentage Change Check #1
+    #握拳百分比变化检查 #1
     if(sensor8percentage < 2.4 and sensor7percentage < -1.5 and sensor5percentage > -0.6 and sensor3percentage < 0.9 and sensor3percentage < 0):
         print("Grip: True")
         resistance_file.write("True")
@@ -521,7 +527,7 @@ def update2():
         resistance_file.write(",")
         displayvalue = 1
         
-    #Fist Percentage Change Check #2		
+    #拳头百分比变化检查 #2		
     elif(sensor8percentage > 3.8 and sensor8percentage < 4.9 and sensor7percentage > 0.5 and sensor5percentage < -1.5 and sensor3percentage < -0.8):
         print("Fist: True")
         resistance_file.write("False")
@@ -536,7 +542,7 @@ def update2():
         resistance_file.write(",")
         displayvalue = 2
                         
-    #Thumbs Up Percentage Change Check #3
+    #竖拇指百分比变化检查 #3
     elif(sensor8percentage > 6.3 and sensor7percentage > 2.5 and sensor5percentage < -2 and sensor3percentage > 0 and sensor3percentage < 2.5):
         print("Thumbs Up: True")
         resistance_file.write("False")
@@ -551,7 +557,7 @@ def update2():
         resistance_file.write(",")
         displayvalue = 3
                 
-    #D-Point Percentage Change Check #4
+    #指点百分比变化检查 #4
     elif(sensor8percentage > 2.5 and sensor8percentage < 3.8 and sensor7percentage > -1 and sensor7percentage < 1 and sensor5percentage > 0.9 and sensor5percentage < 2.3 and sensor3percentage>6.5):
         print("Point: True")
         resistance_file.write("False")
@@ -566,7 +572,7 @@ def update2():
         resistance_file.write(",")
         displayvalue = 4
 
-    #D-Pinch Percentage Change Check #5					
+    #捏合百分比变化检查 #5					
     elif(sensor8percentage > 4.9 and sensor8percentage < 6.3 and sensor7percentage < 1 and sensor8percentage > -1 and sensor5percentage > 2.3 and sensor3percentage > 3.3 and sensor3percentage < 6.4):
         print("Pinch:True")
         resistance_file.write("False")
@@ -593,7 +599,7 @@ def update2():
         resistance_file.write(",")
         resistance_file.write("False")
         resistance_file.write(",")	
-    #Display Value Gesture LUT
+    #显示值手势LUT
     if(displayvalue == 1):
         pic_one()
         resistance_file.write("Grip")

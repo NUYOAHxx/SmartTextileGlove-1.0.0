@@ -1,3 +1,7 @@
+# 本程序用于实时神经网络手势识别，通过串口读取传感器电阻值，映射到手部传感器位置，
+# 使用阈值判断手势类型，并通过神经网络模型进行分类输出识别结果。
+# 支持的手势包括：拳头（Fist）、指向（Point）、捏合（Pinch）、触摸（Touch）、竖拇指（Thumbs Up）。
+
 import serial
 import numpy as np
 

@@ -1,3 +1,9 @@
+# 本程序实现了前馈神经网络，用于手势识别分类任务。
+# 网络支持多层结构，使用sigmoid激活函数和反向传播算法进行训练。
+# 通过随机梯度下降（SGD）优化权重和偏置，实现对传感器数据的分类输出。
+# 支持的手势识别包括拳头、指向、捏合等，共10种输出类别。
+# 该网络从传感器电阻值映射的输入数据中学习模式，并输出最高激活的类别索引。
+
 #### Libraries
 # Standard library
 #Found this from http://neuralnetworksanddeeplearning.com/chap1.html#implementing_our_network_to_classify_digits
@@ -9,16 +15,16 @@ import numpy as np
 class Network(object):
 
     def __init__(self, sizes):
-       “”列表``尺寸'包含神经元的数量
-        网络的各个层。  例如，如果列表
-        是[2、3、1]，然后它将是一个三层网络，
-        第一层包含2个神经元，第二层神经元，
-        和第三层神经元。  偏见和权重
-        网络使用高斯随机初始化
-        以平均0和方差为1。请注意，第一个
-假设层被认为是输入层，按照惯例我们
-        不会为这些神经元设定任何偏见，因为偏见只是
-        曾经用于计算后来层的输出。”“”
+        """
+        `sizes`列表包含网络各层的神经元数量。
+        例如，如果列表是[2,3,1]，则它将是一个三层网络，
+        第一层包含2个神经元，第二层3个神经元，
+        第三层1个神经元。偏置和权重
+        使用高斯随机初始化，均值为0，方差为1。
+        注意，第一层被认为是输入层，按照惯例我们
+        不会为这些神经元设置任何偏置，因为偏置仅用于
+        计算后续层的输出。
+        """
         self.num_layers = len(sizes)
         self.sizes = sizes
         self.biases = [np.random.randn(y, 1) for y in sizes[1:]]
@@ -27,21 +33,18 @@ class Network(object):
                   
 
     def feedforward(self, a):
-        """Return the output of the network if ``a`` is input."""
+        """给定输入`a`，返回网络的输出。"""
         for b, w in zip(self.biases, self.weights):
             a = sigmoid(np.dot(w, a)+b)
         return a
 
     def SGD(self, training_data, epochs, mini_batch_size, eta,
             test_data=None):
-        """Train the neural network using mini-batch stochastic
-        gradient descent.  The ``training_data`` is a list of tuples
-        ``(x, y)`` representing the training inputs and the desired
-        outputs.  The other non-optional parameters are
-        self-explanatory.  If ``test_data`` is provided then the
-        network will be evaluated against the test data after each
-        epoch, and partial progress printed out.  This is useful for
-        tracking progress, but slows things down substantially."""
+        """使用小批量随机梯度下降训练神经网络。
+        `training_data`是元组`(x, y)`列表，代表训练输入和期望输出。
+        其他非可选参数含义显而易见。如果提供`test_data`，则每个
+        epoch后将针对测试数据评估网络，并打印部分进度。
+        这有助于跟踪进度，但会显著减慢速度。"""
         if test_data: n_test = len(test_data)
         n = len(training_data)
         for j in xrange(epochs):
@@ -58,10 +61,8 @@ class Network(object):
                 print "Epoch {0} complete".format(j)
 
     def update_mini_batch(self, mini_batch, eta):
-        """Update the network's weights and biases by applying
-        gradient descent using backpropagation to a single mini batch.
-        The ``mini_batch`` is a list of tuples ``(x, y)``, and ``eta``
-        is the learning rate."""
+        """通过反向传播应用梯度下降，更新网络的权重和偏置，针对单个小批量。
+        `mini_batch`是元组`(x, y)`列表，`eta`是学习率。"""
         nabla_b = [np.zeros(b.shape) for b in self.biases]
         nabla_w = [np.zeros(w.shape) for w in self.weights]
         for x, y in mini_batch:
@@ -74,32 +75,27 @@ class Network(object):
                        for b, nb in zip(self.biases, nabla_b)]
 
     def backprop(self, x, y):
-        """Return a tuple ``(nabla_b, nabla_w)`` representing the
-        gradient for the cost function C_x.  ``nabla_b`` and
-        ``nabla_w`` are layer-by-layer lists of numpy arrays, similar
-        to ``self.biases`` and ``self.weights``."""
+        """返回元组`(nabla_b, nabla_w)`，代表成本函数C_x的梯度。
+        `nabla_b`和`nabla_w`是逐层的numpy数组列表，类似于`self.biases`和`self.weights`。"""
         nabla_b = [np.zeros(b.shape) for b in self.biases]
         nabla_w = [np.zeros(w.shape) for w in self.weights]
-        # feedforward
+        # 前向传播
         activation = x
-        activations = [x] # list to store all the activations, layer by layer
-        zs = [] # list to store all the z vectors, layer by layer
+        activations = [x] # 存储所有激活值，按层
+        zs = [] # 存储所有z向量，按层
         for b, w in zip(self.biases, self.weights):
             z = np.dot(w, activation)+b
             zs.append(z)
             activation = sigmoid(z)
             activations.append(activation)
-        # backward pass
+        # 反向传播
         delta = self.cost_derivative(activations[-1], y) * \
             sigmoid_prime(zs[-1])
         nabla_b[-1] = delta
         nabla_w[-1] = np.dot(delta, activations[-2].transpose())
-        # Note that the variable l in the loop below is used a little
-        # differently to the notation in Chapter 2 of the book.  Here,
-        # l = 1 means the last layer of neurons, l = 2 is the
-        # second-last layer, and so on.  It's a renumbering of the
-        # scheme in the book, used here to take advantage of the fact
-        # that Python can use negative indices in lists.
+        # 注意，下面循环中的变量l的使用方式与书中第二章的记号略有不同。
+        # 这里，l=1表示最后一层神经元，l=2表示倒数第二层，依此类推。
+        # 这是对书中方案的重编号，利用Python支持列表负索引的特点。
         for l in xrange(2, self.num_layers):
             z = zs[-l]
             sp = sigmoid_prime(z)
@@ -109,24 +105,21 @@ class Network(object):
         return (nabla_b, nabla_w)
 
     def evaluate(self, test_data):
-        """Return the number of test inputs for which the neural
-        network outputs the correct result. Note that the neural
-        network's output is assumed to be the index of whichever
-        neuron in the final layer has the highest activation."""
+        """返回神经网络输出正确结果的测试输入数量。
+        注意，神经网络的输出假设为最终层中激活最高的神经元的索引。"""
         test_results = [(np.argmax(self.feedforward(x)), y)
                         for (x, y) in test_data]
         return sum(int(x == y) for (x, y) in test_results)
 
     def cost_derivative(self, output_activations, y):
-        """Return the vector of partial derivatives \partial C_x /
-        \partial a for the output activations."""
+        """返回输出激活的偏导数向量 ∂C_x / ∂a。"""
         return (output_activations-y)
 
 #### Miscellaneous functions
 def sigmoid(z):
-    """The sigmoid function."""
+    """Sigmoid激活函数。"""
     return 1.0/(1.0+np.exp(-z))
 
 def sigmoid_prime(z):
-    """Derivative of the sigmoid function."""
+    """Sigmoid函数的导数。"""
     return sigmoid(z)*(1-sigmoid(z))

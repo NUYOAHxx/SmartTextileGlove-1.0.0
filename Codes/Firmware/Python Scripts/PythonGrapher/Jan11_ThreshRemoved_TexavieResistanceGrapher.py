@@ -1,17 +1,23 @@
+"""
+程序用途：Texavie电阻图表程序
+这是一个基于PyQtGraph的实时电阻传感器数据可视化程序，通过串口从微控制器读取多个传感器（Texavie传感器）的电阻值，
+并以实时图表形式显示。程序支持三种传感器块配置（引脚4-15、16-27、28-33），同时将所有传感器数据记录到CSV文件中。
+主要功能包括：实时波形显示、数据跟踪箭头、CSV数据记录和时间戳记录。
+"""
+
 from pyqtgraph.Qt import QtGui, QtCore
 import numpy as np
 import pyqtgraph as pg
-from pyqtgraph.ptime import time
 import serial
 import time
 
-# *** Which sensor block do you want to plot? ***
-# Set SENSOR_BLOCK_USED = 1 for sensors @ pin 4 to pin 15
-# Set SENSOR_BLOCK_USED = 2 for sensors @ pin 16 to pin 27
-# Set SENSOR_BLOCK_USED = 3 for sensors @ pin 28 to pin 33
+# *** 选择要绘制的传感器块 ***
+# 设置 SENSOR_BLOCK_USED = 1 用于引脚 4 到 15 的传感器
+# 设置 SENSOR_BLOCK_USED = 2 用于引脚 16 到 27 的传感器
+# 设置 SENSOR_BLOCK_USED = 3 用于引脚 28 到 33 的传感器
 SENSOR_BLOCK_USED = 1
 
-# MAPPING PCB SENSORS TO SERIAL OUTPUT INDECES (0 means there's currently no sensor at the PCB pin):
+# 将PCB传感器映射到串口输出索引（0表示当前PCB引脚上没有传感器）：
 #sensorPin0 = 0
 #sensorPin1 = 0
 #sensorPin2 = 0
@@ -47,23 +53,26 @@ sensorPin30 = 10  # C1
 sensorPin32 = 12  # A4
 sensorPin33 = 18  # A3
 
-# Change this file path to your directory!!!!!!!! make sure the six pictures are in the same directory
-#Prints the csv file to this directory too
+# 修改此文件路径到您的目录！！！！！确保六张图片在同一目录中
+# 同时将CSV文件打印到此目录
 #file_string = 'C:\\Users\\Admin\\Documents\\PythonVisual\\'
 file_string = '/Users/reendael/Documents/PythonVisual/'
 file_name = str(input("Please Enter the File Name: "))
 print("\n")
 
+# 初始化Qt应用程序
 app = QtGui.QApplication([])
 pg.setConfigOptions(antialias=True, background='w', foreground='k')
 
+# 创建主窗口
 win = pg.GraphicsWindow(title="Resistance Plotting")
 win.resize(1600, 1000)
 win.setWindowTitle('pyqtgraph example: Plotting')
 
 pg.setConfigOptions(antialias=True)
 
-if (SENSOR_BLOCK_USED == 1): # SENSORS @ PINS 4-15
+# 根据选择的传感器块创建对应的绘图区域
+if (SENSOR_BLOCK_USED == 1): # 引脚4-15的传感器
     p1 = win.addPlot(title="Sensor @ pin 4 (F7)")
     p2 = win.addPlot(title="Sensor @ pin 5 (F6)")
     p3 = win.addPlot(title="Sensor @ pin 6 (F5)")
@@ -75,7 +84,7 @@ if (SENSOR_BLOCK_USED == 1): # SENSORS @ PINS 4-15
     p7 = win.addPlot(title="Sensor @ pin 14 (D7)")
     p8 = win.addPlot(title="Sensor @ pin 15 (D6)")
 
-elif (SENSOR_BLOCK_USED == 2): # SENSORS @ PINS 16-27
+elif (SENSOR_BLOCK_USED == 2): # 引脚16-27的传感器
     p1 = win.addPlot(title="Sensor @ pin 16 (D5)")
     p2 = win.addPlot(title="Sensor @ pin 17 (F6)")
     p3 = win.addPlot(title="Sensor @ pin 19 (F5)")
@@ -87,7 +96,7 @@ elif (SENSOR_BLOCK_USED == 2): # SENSORS @ PINS 16-27
     p7 = win.addPlot(title="Sensor @ pin 24 (D2)")
     p8 = win.addPlot(title="Sensor @ pin 27 (C4)")
 
-elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
+elif (SENSOR_BLOCK_USED == 3): # 引脚28-33的传感器
     p1 = win.addPlot(title="Sensor @ pin 28 (C3)")
     p2 = win.addPlot(title="Sensor @ pin 29 (C2)")
     p3 = win.addPlot(title="Sensor @ pin 30 (C1)")
@@ -97,7 +106,7 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
 
 
 
-#--------------------------------------------------Gesture Recognition Window---------------------------------------------#
+#--------------------------------------------------手势识别窗口（已注释）---------------------------------------------#
 
         
 '''window = QtGui.QMainWindow()
@@ -111,6 +120,7 @@ pic.setPixmap(QtGui.QPixmap(file_string+'piczero.jpg'))
 #Default Picture
 window.show()'''
 
+# 为每个绘图创建初始曲线（使用随机数据）
 curve1 = p1.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
 curve2 = p2.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
 curve3 = p3.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
@@ -121,6 +131,7 @@ curve7 = p7.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
 curve8 = p8.plot(np.random.normal(size=750), pen=pg.mkPen('b', width=3))
 
 # rewrite this for an iterative init?
+# 为每个绘图设置标签、范围和网格
 p1.setLabel('left', "Resistance", units='Ohm')
 p1.setRange(yRange=[0, 320])
 p1.setRange(xRange=[0, 100])
@@ -161,6 +172,7 @@ p8.setRange(yRange=[0, 320])
 p8.setRange(xRange=[0, 100])
 p8.showGrid(x=True, y=True)
 
+# 初始化数据存储列表
 #data = [0]
 ch0 = [0]
 ch1 = [0]
@@ -180,7 +192,7 @@ sensor10 = [0]
 sensor11 = [0]
 sensor12 = [0]
 
-## Set up an animated arrow and text that track the curve
+## 设置跟踪曲线的动画箭头和文本
 curvePoint1 = pg.CurvePoint(curve1)
 p1.addItem(curvePoint1)
 text1 = pg.TextItem("text1", anchor=(0.75, 0.0), color='k')
@@ -237,13 +249,15 @@ text8.setParentItem(curvePoint8)
 arrow8 = pg.ArrowItem(angle=270)
 arrow8.setParentItem(curvePoint8)
 
+# 初始化串口连接
 #raw = serial.Serial('COM4', 1000000)
 raw=serial.Serial('/dev/cu.usbmodem1411', baudrate=1000000, timeout = 3.0)
 
 ptr = 0
 
-#-------------------------------------Plotting Function-----------------------------------
+#-------------------------------------绘图更新函数-----------------------------------
 def update1():
+    """实时更新传感器数据的绘图显示"""
     global curve1, curve2, curve3, curve4, curve5, curve6, curve7, curve8, \
            curvePoint1, curvePoint2, curvePoint3, curvePoint4, curvePoint5, curvePoint6, \
            curvePoint7, curvePoint8, \
@@ -253,7 +267,7 @@ def update1():
     bytesToString = serialLine.decode()
     voltageAndLog = bytesToString.split(',')
 
-if (SENSOR_BLOCK_USED == 1): # SENSORS @ PINS 4-15
+if (SENSOR_BLOCK_USED == 1): # 引脚4-15的传感器
     ch0.append(float(voltageAndLog[sensorPin4]))
     ch1.append(float(voltageAndLog[sensorPin5]))
     ch2.append(float(voltageAndLog[sensorPin6]))
@@ -263,7 +277,7 @@ if (SENSOR_BLOCK_USED == 1): # SENSORS @ PINS 4-15
     ch6.append(float(voltageAndLog[sensorPin14]))
     ch7.append(float(voltageAndLog[sensorPin15]))
 
-elif (SENSOR_BLOCK_USED == 2): # SENSORS @ PINS 16-27
+elif (SENSOR_BLOCK_USED == 2): # 引脚16-27的传感器
     ch0.append(float(voltageAndLog[sensorPin16]))
     ch1.append(float(voltageAndLog[sensorPin17]))
     ch2.append(float(voltageAndLog[sensorPin19]))
@@ -273,7 +287,7 @@ elif (SENSOR_BLOCK_USED == 2): # SENSORS @ PINS 16-27
     ch6.append(float(voltageAndLog[sensorPin24]))
     ch7.append(float(voltageAndLog[sensorPin27]))
 
-elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
+elif (SENSOR_BLOCK_USED == 3): # 引脚28-33的传感器
     ch0.append(float(voltageAndLog[sensorPin28]))
     ch1.append(float(voltageAndLog[sensorPin29]))
     ch2.append(float(voltageAndLog[sensorPin30]))
@@ -281,6 +295,7 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
     ch4.append(float(voltageAndLog[sensorPin33]))
 
 
+    # 数据移位：移除旧数据，添加新数据
     if ptr != 0:
         ch0[:-1] = ch0[1:]
         ch1[:-1] = ch1[1:]
@@ -288,11 +303,12 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
         ch3[:-1] = ch3[1:]
         ch4[:-1] = ch4[1:]  
         if (SENSOR_BLOCK_USED == 1 or SENSOR_BLOCK_USED == 2):
-            ch5[:-1] = ch5[1:]  # COMMENT OUT IF SENSORS @ PINS 28-33 ARE DISPLAYED
-            ch6[:-1] = ch6[1:]  # COMMENT OUT IF SENSORS @ PINS 28-33 ARE DISPLAYED
-            ch7[:-1] = ch7[1:]  # COMMENT OUT IF SENSORS @ PINS 28-33 ARE DISPLAYED
+            ch5[:-1] = ch5[1:]  # 如果显示引脚28-33的传感器则注释掉
+            ch6[:-1] = ch6[1:]  # 如果显示引脚28-33的传感器则注释掉
+            ch7[:-1] = ch7[1:]  # 如果显示引脚28-33的传感器则注释掉
 
 
+    # 更新曲线跟踪点位置
     if ptr <= 100:
         curvePoint1.setPos(ptr)
         curvePoint2.setPos(ptr)
@@ -300,9 +316,9 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
         curvePoint4.setPos(ptr)
         curvePoint5.setPos(ptr)
         if (SENSOR_BLOCK_USED == 1 or SENSOR_BLOCK_USED == 2):
-            curvePoint6.setPos(ptr) # COMMENT OUT IF SENSORS @ PINS 28-33 ARE DISPLAYED
-            curvePoint7.setPos(ptr) # COMMENT OUT IF SENSORS @ PINS 28-33 ARE DISPLAYED
-            curvePoint8.setPos(ptr) # COMMENT OUT IF SENSORS @ PINS 28-33 ARE DISPLAYED
+            curvePoint6.setPos(ptr) # 如果显示引脚28-33的传感器则注释掉
+            curvePoint7.setPos(ptr) # 如果显示引脚28-33的传感器则注释掉
+            curvePoint8.setPos(ptr) # 如果显示引脚28-33的传感器则注释掉
     else:
         curvePoint1.setPos(100)
         curvePoint2.setPos(100)
@@ -313,6 +329,7 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
             curvePoint6.setPos(100)
             curvePoint7.setPos(100)
             curvePoint8.setPos(100)
+        # 移除超出窗口范围的旧数据
         ch0.pop(0)
         ch1.pop(0)
         ch2.pop(0)
@@ -323,6 +340,7 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
             ch6.pop(0)
             ch7.pop(0)
 
+    # 更新文本显示当前值
     text1.setText('[%0.1f]' % (ch0[-1]))
     text2.setText('[%0.1f]' % (ch1[-1]))
     text3.setText('[%0.1f]' % (ch2[-1]))
@@ -335,6 +353,7 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
 
     ptr += 1
 
+    # 更新曲线数据
     curve1.setData(ch0)
     curve2.setData(ch1)
     curve3.setData(ch2)
@@ -348,12 +367,12 @@ elif (SENSOR_BLOCK_USED == 3): # SENSORS @ PINS 28-33
 
     #app.processEvents()
 
-#Opening of the CSV File	
+# 打开CSV文件用于数据记录
 resistance_file_name = file_string+file_name+'.csv'
 resistance_file = open(resistance_file_name, 'w')
 resistance_file.write("Time Stamp")
 resistance_file.write(",")
-# Displayed channels
+# 显示的通道
 resistance_file.write("sensorPin4")
 resistance_file.write(",")
 resistance_file.write("sensorPin5")
@@ -370,7 +389,7 @@ resistance_file.write("sensorPin14")
 resistance_file.write(",")
 resistance_file.write("sensorPin15")
 resistance_file.write(",")
-# Remaining Channels which are not displayed
+# 未显示的剩余通道
 resistance_file.write("sensorPin16")
 resistance_file.write(",")
 resistance_file.write("sensorPin17")
@@ -399,13 +418,14 @@ resistance_file.write("sensorPin33")
 
 resistance_file.write("\n")
 
-#iteration flag	
+# 迭代计数器
 flag = 0
-#LUT value
+# LUT值
 displayvalue = 0
 
-#-------------------------------------Calculation and Logging Function-----------------------------------
+#-------------------------------------计算和记录函数-----------------------------------
 def update2():
+    """读取串口数据并记录到CSV文件"""
     global displayvalue, flag
     
     serialLine = raw.readline()
@@ -413,10 +433,11 @@ def update2():
     bytesToString2 = serialLine.decode()
     resistanceValues = bytesToString2.split(',')
 
+    # 添加时间戳
     now = time.strftime('%d-%m-%Y %H:%M:%S')
     resistance_file.write(now)
     resistance_file.write(",")
-    # Displayed Channels
+    # 显示的通道
     resistance_file.write(resistanceValues[sensorPin4])
     resistance_file.write(",")
     resistance_file.write(resistanceValues[sensorPin5])
@@ -433,7 +454,7 @@ def update2():
     resistance_file.write(",")
     resistance_file.write(str(float(resistanceValues[sensorPin15])))
     resistance_file.write(",")
-    # Remaining Channels which are not displayed
+    # 未显示的剩余通道
     resistance_file.write(resistanceValues[sensorPin15])
     resistance_file.write(",")
     resistance_file.write(resistanceValues[sensorPin16])
@@ -465,9 +486,11 @@ def update2():
     flag +=1 	
     
 def update():
+    """主更新函数，调用绘图更新和数据记录"""
     update1()
     update2()
     
+# 设置定时器进行实时更新
 timer = QtCore.QTimer()
 timer.timeout.connect(update)
 timer.start(0)

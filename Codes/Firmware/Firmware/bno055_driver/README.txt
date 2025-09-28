@@ -1,61 +1,56 @@
-
-CONTENTS OF THIS FILE
+本文件内容
 =======================
-	* Introduction
-	* Version
-	* Integration details
-	* Driver files information
-	* Supported sensor interface
-	* Copyright
+	* 简介
+	* 版本信息
+	* 集成说明
+	* 驱动文件信息
+	* 支持的传感器接口
+	* 版权信息
 
-
-INTRODUCTION
+简介
 ===============
-	- This package contains the Bosch Sensortec MEMS BNO055 sensor driver (sensor API)
-	- The sensor driver package includes bno055.h, bno055.c and bno055_support.c files
+	- 本包包含博世传感器技术公司的MEMS BNO055传感器驱动（传感器API）
+	- 传感器驱动包包含bno055.h、bno055.c和bno055_support.c文件
 
-VERSION
+版本信息
 =========
-	- Version of bno055 sensor driver is:
+	- BNO055传感器驱动版本为：
 		* bno055.c 		- V2.0.3
 		* bno055.h 		- V2.0.3
 		* bno055_support.c 	- V1.0.4
 
-INTEGRATION DETAILS
+集成说明
 =====================
-	- Integrate bno055.h and bno055.c file in to your project.
-	- The bno055_support.c file contains only examples for API use cases, so it is not required to integrate into project.
+	- 将bno055.h和bno055.c文件集成到您的项目中
+	- bno055_support.c文件仅包含API使用示例，因此不需要集成到项目中
 
-Driver FILES INFORMATION
+驱动文件信息
 ===========================
 	bno055.h
 	-----------
-		* This header file has the register address definition, constant definitions, data type definition and supported sensor driver calls declarations.
+		* 此头文件包含寄存器地址定义、常量定义、数据类型定义以及支持的传感器驱动调用声明
 
-	 bno055.c
+	bno055.c
 	------------
-		* This file contains the implementation for the sensor driver APIs.
+		* 此文件包含传感器驱动API的实现
 
-	 bno055_support.c
+	bno055_support.c
 	----------------------
-		* This file shall be used as an user guidance, here you can find samples of
-    			* Initialize the sensor with I2C communication
-        				- Add your code to the I2C bus read and bus write functions.
-            					- Return value can be chosen by yourself
-           					- API just passes that value to your application code
-        				- Add your code to the delay function
-        				- Change I2C address accordingly in bno055.h
-   			* Power mode configuration of the sensor
-   			* Get and set functions usage
-			* Reading the sensor read out data
+		* 此文件应作为用户指南使用，您可以在此找到以下示例：
+    			* 使用I2C通信初始化传感器
+        				- 在I2C总线读取和写入函数中添加您的代码
+            					- 返回值可以由您自行选择
+           					- API只是将该值传递给您的应用程序代码
+        				- 在延时函数中添加您的代码
+        				- 在bno055.h中相应更改I2C地址
+   			* 传感器的电源模式配置
+   			* 获取和设置函数的使用方法
+			* 读取传感器输出数据
 
-SUPPORTED SENSOR INTERFACE
+支持的传感器接口
 ====================================
-	- This BNO055 sensor driver supports I2C interface
+	- 此BNO055传感器驱动支持I2C接口
 
-
-COPYRIGHT
+版权信息
 ===========
-	- Copyright (C) 2015 - 2016 Bosch Sensortec GmbH
-
-
+	- 版权所有 (C) 2015 - 2016 博世传感器技术公司

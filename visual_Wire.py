@@ -118,6 +118,7 @@ class PlotWidget(pg.PlotWidget):
         self.data_y = {}
         self.max_points = 1000
         self.auto_scale = True
+        self.manual_y_range = None  # 手动设置的Y轴范围 (min, max)
     def add_curve(self, name, color=None):
         if color is None:
             colors = ['b', 'g', 'r', 'c', 'm', 'y', 'k']
@@ -135,16 +136,39 @@ class PlotWidget(pg.PlotWidget):
             self.data_x[name] = self.data_x[name][-self.max_points:]
             self.data_y[name] = self.data_y[name][-self.max_points:]
         self.curves[name].setData(self.data_x[name], self.data_y[name])
-        if self.auto_scale and self.data_y[name].size > 0:
-            y_min = np.min(self.data_y[name])
-            y_max = np.max(self.data_y[name])
-            margin = (y_max - y_min) * 0.1 if y_max > y_min else 1.0
-            self.setYRange(y_min - margin, y_max + margin)
+        if self.data_y[name].size > 0:
+            if self.auto_scale and self.manual_y_range is None:
+                # 自动缩放模式
+                y_min = np.min(self.data_y[name])
+                y_max = np.max(self.data_y[name])
+                margin = (y_max - y_min) * 0.1 if y_max > y_min else 1.0
+                self.setYRange(y_min - margin, y_max + margin)
+            elif self.manual_y_range is not None:
+                # 手动范围模式
+                self.setYRange(self.manual_y_range[0], self.manual_y_range[1])
     def clear_data(self):
         for name in self.curves:
             self.data_x[name] = np.array([])
             self.data_y[name] = np.array([])
             self.curves[name].setData([], [])
+
+    def set_y_range(self, y_min, y_max):
+        """设置Y轴范围"""
+        self.manual_y_range = (y_min, y_max)
+        self.setYRange(y_min, y_max)
+
+    def enable_auto_scale(self, enable=True):
+        """启用或禁用自动缩放"""
+        self.auto_scale = enable
+        if enable:
+            self.manual_y_range = None
+            # 如果有数据，立即应用自动缩放
+            for name in self.curves:
+                if self.data_y[name].size > 0:
+                    y_min = np.min(self.data_y[name])
+                    y_max = np.max(self.data_y[name])
+                    margin = (y_max - y_min) * 0.1 if y_max > y_min else 1.0
+                    self.setYRange(y_min - margin, y_max + margin)
 
 # === 新增：热力图控件 ===
 class HeatmapWidget(pg.GraphicsLayoutWidget):
@@ -248,7 +272,7 @@ class MainWindow(QWidget):
         self.baudrate_label = QLabel("波特率:")
         self.baudrate_combobox = QComboBox()
         self.baudrate_combobox.addItems(["115200", "1000000"])
-        self.baudrate_combobox.setCurrentText("1000000") # 默认波特率改为1000000
+        self.baudrate_combobox.setCurrentText("115200") # 默认波特率改为115200
         self.refresh_button = QPushButton("刷新串口")
         self.refresh_button.clicked.connect(self.refresh_ports)
         self.connect_button = QPushButton("连接")
@@ -297,6 +321,48 @@ class MainWindow(QWidget):
         config_layout.addWidget(self.channel_selector_label)
         config_layout.addWidget(self.channel_selector)
         # =============================
+
+        # === 新增：Y轴范围设置控件 ===
+        self.y_range_label = QLabel("Y轴范围:")
+        self.y_min_label = QLabel("最小值:")
+        self.y_min_spinbox = pg.SpinBox()
+        self.y_min_spinbox.setRange(-1000, 5000)
+        self.y_min_spinbox.setValue(1000)
+        self.y_min_spinbox.setDecimals(0)
+        self.y_min_spinbox.setSuffix("")
+        self.y_min_spinbox.setFixedHeight(30)  # 增加高度
+        self.y_min_spinbox.setFixedWidth(80)  # 设置固定宽度
+        self.y_min_spinbox.valueChanged.connect(self.update_y_range)
+
+        self.y_max_label = QLabel("最大值:")
+        self.y_max_spinbox = pg.SpinBox()
+        self.y_max_spinbox.setRange(-1000, 5000)
+        self.y_max_spinbox.setValue(2000)
+        self.y_max_spinbox.setDecimals(0)
+        self.y_max_spinbox.setSuffix("")
+        self.y_max_spinbox.setFixedHeight(30)  # 增加高度
+        self.y_max_spinbox.setFixedWidth(80)  # 设置固定宽度
+        self.y_max_spinbox.valueChanged.connect(self.update_y_range)
+
+        self.auto_scale_button = QPushButton("自动缩放")
+        self.auto_scale_button.setCheckable(True)
+        self.auto_scale_button.setChecked(True)
+        self.auto_scale_button.setFixedHeight(30)  # 增加高度
+        self.auto_scale_button.setFixedWidth(80)  # 设置固定宽度
+        self.auto_scale_button.clicked.connect(self.toggle_auto_scale)
+
+        # 将Y轴范围控件添加到配置布局
+        y_range_layout = QHBoxLayout()
+        y_range_layout.addWidget(self.y_range_label)
+        y_range_layout.addWidget(self.y_min_label)
+        y_range_layout.addWidget(self.y_min_spinbox)
+        y_range_layout.addWidget(self.y_max_label)
+        y_range_layout.addWidget(self.y_max_spinbox)
+        y_range_layout.addWidget(self.auto_scale_button)
+        y_range_layout.setSpacing(5)  # 减少控件间距
+        config_layout.addLayout(y_range_layout)
+        # ===============================
+
         # 将配置布局添加到主布局
         main_layout.addLayout(config_layout)
         # --- 配置和控制布局结束 ---
@@ -335,8 +401,24 @@ class MainWindow(QWidget):
     def refresh_ports(self):
         self.port_combobox.clear()
         ports = serial.tools.list_ports.comports()
-        for port in ports:
-            self.port_combobox.addItem(f"{port.device} - {port.description}")
+        selected_index = -1
+
+        for index, port in enumerate(ports):
+            port_item = f"{port.device} - {port.description}"
+            self.port_combobox.addItem(port_item)
+
+            # 检查是否是目标串口设备 (基于描述符)
+            if "USB-SERIAL CH340" in port.description:
+                selected_index = index
+                self.log_message(f"找到目标串口设备: {port_item}")
+
+        # 如果找到了目标设备，设置为默认选择
+        if selected_index >= 0:
+            self.port_combobox.setCurrentIndex(selected_index)
+            self.log_message(f"已自动选择串口: {self.port_combobox.currentText()}")
+        else:
+            self.log_message("未找到 USB-SERIAL CH340 设备，将使用第一个可用串口")
+
         self.log_message(f"已刷新串口列表，发现 {len(ports)} 个串口")
 
     def toggle_connection(self):
@@ -432,6 +514,38 @@ class MainWindow(QWidget):
         self.log_message(f"ADC通道显示设置为: {'全部通道' if self.selected_channel is None else f'CH{self.selected_channel}'}")
         # 可选：清除当前图表数据或保留，这里选择保留
         # self.plot_widget.clear_data()
+    # =============================
+
+    # === 新增：更新Y轴范围 ===
+    def update_y_range(self):
+        """当用户更改Y轴范围设置时调用"""
+        if not self.auto_scale_button.isChecked():
+            y_min = self.y_min_spinbox.value()
+            y_max = self.y_max_spinbox.value()
+            if y_min >= y_max:
+                self.log_message("警告: Y轴最小值必须小于最大值")
+                return
+            self.plot_widget.set_y_range(y_min, y_max)
+            self.log_message(f"Y轴范围已设置为: {y_min} - {y_max}")
+
+    def toggle_auto_scale(self):
+        """切换自动缩放模式"""
+        if self.auto_scale_button.isChecked():
+            # 启用自动缩放
+            self.plot_widget.enable_auto_scale(True)
+            self.auto_scale_button.setText("自动缩放")
+            self.y_min_spinbox.setEnabled(False)
+            self.y_max_spinbox.setEnabled(False)
+            self.log_message("已启用自动缩放模式")
+        else:
+            # 启用手动范围
+            self.plot_widget.enable_auto_scale(False)
+            self.auto_scale_button.setText("手动范围")
+            self.y_min_spinbox.setEnabled(True)
+            self.y_max_spinbox.setEnabled(True)
+            # 立即应用当前设置的范围
+            self.update_y_range()
+            self.log_message("已启用手动范围模式")
     # =============================
 
     def handle_data(self, data):
@@ -661,6 +775,11 @@ class MainWindow(QWidget):
         # === 清除数据包缓冲区 ===
         self.packet_buffer.clear()
         self.current_packet_id = None
+        # === 重置Y轴范围设置 ===
+        if not self.auto_scale_button.isChecked():
+            # 如果是手动模式，切换回自动模式
+            self.auto_scale_button.setChecked(True)
+            self.toggle_auto_scale()
         # 更新热力图为零矩阵
         zero_matrix = np.zeros((NUM_MUX, MUX_CHANNELS))
         self.heatmap_widget.update_data(zero_matrix)
