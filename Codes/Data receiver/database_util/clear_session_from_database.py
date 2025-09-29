@@ -20,4 +20,4 @@ if __name__ == "__main__":
         'sessions': []
     }, merge=True)
     
-    print("测试用户的会话数据已成功清空")
+

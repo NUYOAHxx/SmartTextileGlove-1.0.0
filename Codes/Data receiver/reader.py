@@ -29,38 +29,38 @@ if __name__ == "__main__":
     # 设备类型必须由用户指定，例如：knee_brace
     device_type = sys.argv[1] if len(sys.argv) > 1 else ""
     if not device_type:
-        print("错误：未提供设备类型")
+        print("Error: No device provided")
         sys.exit()
 
     # 获取用户邮箱
     user_email = sys.argv[2] if len(sys.argv) > 2 else ""
     if not user_email:
-        print("错误：未提供邮箱")
+        print("Error: No email provided")
         sys.exit()
 
     # 根据邮箱查找用户
     user_doc = db.collection("users").where("email", "==", user_email).get()
     if len(user_doc) == 0:
-        print("错误：找不到该邮箱对应的用户")
+        print("Error: No user with given email")
         sys.exit()
 
     # 查找用户的会话ID
     sessions = user_doc[0].to_dict()["sessions"]
     if len(sessions) == 0:
-        print("错误：该账户没有关联的会话")
+        print("Error: No sessions associated with given account")
         sys.exit()
 
     # 查找用户注册的设备
     user_devices = user_doc[0].to_dict()["devices"]
     if len(user_devices) == 0:
-        print("错误：该用户没有注册任何设备")
+        print("Error: No devices registered with given user")
         sys.exit()
 
     # 显示可供选择的会话
     i = 0
-    print("请选择要导出的会话：")
+    print("Select session to export:")
     for session in sessions:
-        print(f"{i}: {session['sessionId']} 时间戳: {session['timestamp'].astimezone()}")
+        print(f"{i}: {session['sessionId']} Timestamp: {session['timestamp'].astimezone()}")
         i += 1
 
     # 用户选择一个或多个会话进行导出
@@ -73,7 +73,7 @@ if __name__ == "__main__":
             indices = selection.replace(" ", "").split("-")
             indices = list(map(int, indices))
             if indices[1] < indices[0]:
-                print("错误：请输入有效的范围")
+                print("Error: Enter a valid range")
             selections = []
             for i in range(int(indices[0]), int(indices[1]) + 1):
                 selections.append(str(i))
@@ -89,16 +89,16 @@ if __name__ == "__main__":
             if selection.isdigit() and int(selection) in range(len(sessions)):
                 valid_inputs += 1
         if len(selections) == 0:
-            print("请输入有效的范围")
+            print("Enter a valid range")
         elif valid_inputs == len(selections):
             input_valid = True
         else:
-            print("错误：请输入有效的会话索引")
+            print("Error: Enter a valid session index")
 
     # 获取用户设备的左右映射关系
     device_side_mapping = user_doc[0].to_dict()["devices"]
     if len(device_side_mapping) == 0:
-        print("错误：用户没有注册任何设备")
+        print("Error: No devices registered to user")
 
     # 用于修复数据库中数据错误的正则表达式
     # TODO: 修复数据库后移除此项
@@ -158,7 +158,7 @@ if __name__ == "__main__":
                 data_by_sensor[sensor_id] = doc_dict["values"]
 
         if data_by_devices == []:
-            print("该会话没有数据" + " 会话索引: " + selection)
+            print("No data for this session" + " Session Index: " + selection)
 
         # 为每个设备生成CSV文件和图表
         for i in range(len(data_by_devices)):
@@ -203,7 +203,7 @@ if __name__ == "__main__":
 
             sensors = device.to_dict()["sensors"] if device.exists else []
             if len(sensors) == 0:
-                print("未找到传感器！")
+                print("No sensors found!")
             
             device_data = data_by_devices[i]
             sensor_data_mat = []
@@ -219,7 +219,7 @@ if __name__ == "__main__":
                 writer.writerow(sensors)
                 writer.writerows(rows)
 
-            print(f"文件创建成功 - 索引:{selection} 设备ID:{device_id} 设备类型:{device_type} 会话ID:{session_id} 运动ID:{movement_id}")
+            print(f"File successfully created for index:{selection} deviceId:{device_id} deviceType:{device_type} sessionId:{session_id} movementId:{movement_id}")
 
             # 创建图表
             figure(figsize=(20, 10), dpi=80)

@@ -34,9 +34,11 @@ plt.plot(0*noise + 20*(data["P3"]/data["P3"][0]-1), linewidth=5)
 
 # 设置图表标题
 plt.title("Sensor", fontsize=18)
+#plt.legend(bbox_to_anchor=(1.02,1.15),fontsize=18)
 
 # 设置X轴标签（时间轴，20个单位=1秒）
 plt.xlabel('time (20 unit = 1 second)', fontsize=18)
+
 
 # 设置Y轴标签（归一化后的传感器实际值）
 plt.ylabel('Actual sensor value', fontsize=18)

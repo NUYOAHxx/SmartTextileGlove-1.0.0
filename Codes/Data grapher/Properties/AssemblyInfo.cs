@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 // 程序集的一般信息通过以下属性集控制
 // 更改这些属性值可以修改与此程序集关联的信息
 [assembly: AssemblyTitle("DataGrapher")]
-[assembly: AssemblyDescription("智能手套传感器数据采集与可视化应用程序")]
+[assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("DataGrapher")]

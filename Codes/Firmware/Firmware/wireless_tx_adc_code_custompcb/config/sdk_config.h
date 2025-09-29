@@ -42,14 +42,14 @@
 
 #ifndef SDK_CONFIG_H
 #define SDK_CONFIG_H
-// <<< Use Configuration Wizard in Context Menu >>>\n
+// <<< Use Configuration Wizard in Context Menu >>>\n   翻译：使用配置向导在上下文菜单中
 #ifdef USE_APP_CONFIG
 #include "app_config.h"
 #endif
-// <h> Board Support 
+// <h> Board Support 翻译：板支持
 
 //==========================================================
-// <q> BSP_BTN_BLE_ENABLED  - bsp_btn_ble - Button Control for BLE
+// <q> BSP_BTN_BLE_ENABLED  - bsp_btn_ble - Button Control for BLE    翻译：BSP_BTN_BLE_ENABLED - bsp_btn_ble - BLE按钮控制
  
 
 #ifndef BSP_BTN_BLE_ENABLED
@@ -59,45 +59,45 @@
 // </h> 
 //==========================================================
 
-// <h> nRF_ANT 
+// <h> nRF_ANT 翻译：nRF_ANT
 
 //==========================================================
-// <e> ANTFS_ENABLED - ant_fs - ANT File Share module.
+// <e> ANTFS_ENABLED - ant_fs - ANT File Share module.    翻译：ANTFS_ENABLED - ant_fs - ANT文件共享模块
 //==========================================================
 #ifndef ANTFS_ENABLED
 #define ANTFS_ENABLED 0
 #endif
-// <o> ANTFS_CONFIG_NETWORK_NUMBER - ANT-FS network number. 
+// <o> ANTFS_CONFIG_NETWORK_NUMBER - ANT-FS network number. 翻译：ANTFS_CONFIG_NETWORK_NUMBER - ANT-FS网络编号
 #ifndef ANTFS_CONFIG_NETWORK_NUMBER
 #define ANTFS_CONFIG_NETWORK_NUMBER 0
 #endif
 
-// <o> ANTFS_CONFIG_CHANNEL_NUMBER - ANT-FS channel number. 
+// <o> ANTFS_CONFIG_CHANNEL_NUMBER - ANT-FS channel number. 翻译：ANTFS_CONFIG_CHANNEL_NUMBER - ANT-FS通道编号
 #ifndef ANTFS_CONFIG_CHANNEL_NUMBER
 #define ANTFS_CONFIG_CHANNEL_NUMBER 0
 #endif
 
-// <o> ANTFS_CONFIG_PAIRING_TIMEOUT - Pairing timeout - how long the UI will wait for a response to a pairing request before switching to the link layer, in seconds. 
+// <o> ANTFS_CONFIG_PAIRING_TIMEOUT - Pairing timeout - how long the UI will wait for a response to a pairing request before switching to the link layer, in seconds. 翻译：ANTFS_CONFIG_PAIRING_TIMEOUT - 配对超时 - 在切换到链路层之前，UI将等待配对请求的响应时间，以秒为单位
 #ifndef ANTFS_CONFIG_PAIRING_TIMEOUT
 #define ANTFS_CONFIG_PAIRING_TIMEOUT 120
 #endif
 
-// <o> ANTFS_CONFIG_LINK_COMMAND_TIMEOUT - Command timeout - how long the client will wait without receiving any commands before switching to the link layer, in seconds. 
+// <o> ANTFS_CONFIG_LINK_COMMAND_TIMEOUT - Command timeout - how long the client will wait without receiving any commands before switching to the link layer, in seconds. 翻译：ANTFS_CONFIG_LINK_COMMAND_TIMEOUT - 命令超时 - 在切换到链路层之前，客户端将等待任何命令，以秒为单位
 #ifndef ANTFS_CONFIG_LINK_COMMAND_TIMEOUT
 #define ANTFS_CONFIG_LINK_COMMAND_TIMEOUT 10
 #endif
 
-// <o> ANTFS_CONFIG_TRANS_TYPE - ANT-FS Transmission Type. 
+// <o> ANTFS_CONFIG_TRANS_TYPE - ANT-FS Transmission Type. 翻译：ANTFS_CONFIG_TRANS_TYPE - ANT-FS传输类型
 #ifndef ANTFS_CONFIG_TRANS_TYPE
 #define ANTFS_CONFIG_TRANS_TYPE 10
 #endif
 
-// <o> ANTFS_CONFIG_DEVICE_TYPE - ANT device type for channel configuration. 
+// <o> ANTFS_CONFIG_DEVICE_TYPE - ANT device type for channel configuration. 翻译：ANTFS_CONFIG_DEVICE_TYPE - ANT设备类型用于通道配置
 #ifndef ANTFS_CONFIG_DEVICE_TYPE
 #define ANTFS_CONFIG_DEVICE_TYPE 1
 #endif
 
-// <o> ANTFS_CONFIG_BEACON_STATUS_PERIOD  - ANT-FS Beacon Message Period.
+// <o> ANTFS_CONFIG_BEACON_STATUS_PERIOD  - ANT-FS Beacon Message Period.    翻译：ANTFS_CONFIG_BEACON_STATUS_PERIOD - ANT-FS信标消息周期   
  
 // <0=> 0.5 Hz 
 // <1=> 1 Hz 
@@ -109,7 +109,7 @@
 #define ANTFS_CONFIG_BEACON_STATUS_PERIOD 3
 #endif
 
-// <o> ANTFS_CONFIG_TRANSMIT_POWER  - ANT Transmit Power.
+// <o> ANTFS_CONFIG_TRANSMIT_POWER  - ANT Transmit Power.    翻译：ANTFS_CONFIG_TRANSMIT_POWER - ANT传输功率
  
 // <0=> Lowest ANT Tx power level setting. (-20dBm) 
 // <1=> ANT Tx power > Lvl 0. (-12dBm) 
@@ -122,40 +122,40 @@
 #define ANTFS_CONFIG_TRANSMIT_POWER 3
 #endif
 
-// <o> ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER - ANT Custom Transmit Power. 
+// <o> ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER - ANT Custom Transmit Power. 翻译：ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER - ANT自定义传输功率
 #ifndef ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER
 #define ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER 0
 #endif
 
-// <q> ANTFS_CONFIG_AUTH_TYPE_PAIRING_ENABLED  - Use pairing and key exchange authentication.
+// <q> ANTFS_CONFIG_AUTH_TYPE_PAIRING_ENABLED  - Use pairing and key exchange authentication.    翻译：ANTFS_CONFIG_AUTH_TYPE_PAIRING_ENABLED - 使用配对和密钥交换认证
  
 
 #ifndef ANTFS_CONFIG_AUTH_TYPE_PAIRING_ENABLED
 #define ANTFS_CONFIG_AUTH_TYPE_PAIRING_ENABLED 0
 #endif
 
-// <q> ANTFS_CONFIG_AUTH_TYPE_PASSKEY_ENABLED  - Use passkey authentication.
+// <q> ANTFS_CONFIG_AUTH_TYPE_PASSKEY_ENABLED  - Use passkey authentication.    翻译：ANTFS_CONFIG_AUTH_TYPE_PASSKEY_ENABLED - 使用密码认证
  
 
 #ifndef ANTFS_CONFIG_AUTH_TYPE_PASSKEY_ENABLED
 #define ANTFS_CONFIG_AUTH_TYPE_PASSKEY_ENABLED 0
 #endif
 
-// <q> ANTFS_CONFIG_AUTH_TYPE_PASSTHROUGH_ENABLED  - Allow host to bypass authentication.
+// <q> ANTFS_CONFIG_AUTH_TYPE_PASSTHROUGH_ENABLED  - Allow host to bypass authentication.    翻译：ANTFS_CONFIG_AUTH_TYPE_PASSTHROUGH_ENABLED - 允许主机绕过认证
  
 
 #ifndef ANTFS_CONFIG_AUTH_TYPE_PASSTHROUGH_ENABLED
 #define ANTFS_CONFIG_AUTH_TYPE_PASSTHROUGH_ENABLED 0
 #endif
 
-// <q> ANTFS_CONFIG_UPLOAD_ENABLED  - Support upload operation.
+// <q> ANTFS_CONFIG_UPLOAD_ENABLED  - Support upload operation.    翻译：ANTFS_CONFIG_UPLOAD_ENABLED - 支持上传操作
  
 
 #ifndef ANTFS_CONFIG_UPLOAD_ENABLED
 #define ANTFS_CONFIG_UPLOAD_ENABLED 0
 #endif
 
-// <q> ANTFS_CONFIG_DEBUG_LED_ENABLED  - Enables LED debug in the module.
+// <q> ANTFS_CONFIG_DEBUG_LED_ENABLED  - Enables LED debug in the module.    翻译：ANTFS_CONFIG_DEBUG_LED_ENABLED - 启用LED调试模块
  
 
 #ifndef ANTFS_CONFIG_DEBUG_LED_ENABLED
@@ -164,17 +164,17 @@
 
 // </e>
 
-// <e> ANT_BPWR_ENABLED - ant_bpwr - Bicycle Power Profile
+// <e> ANT_BPWR_ENABLED - ant_bpwr - Bicycle Power Profile    翻译：ANT_BPWR_ENABLED - ant_bpwr - 自行车功率配置文件
 //==========================================================
 #ifndef ANT_BPWR_ENABLED
 #define ANT_BPWR_ENABLED 0
 #endif
-// <e> ANT_BPWR_LOG_ENABLED - Enables general logging in the module.
+// <e> ANT_BPWR_LOG_ENABLED - Enables general logging in the module.    翻译：启用通用日志模块
 //==========================================================
 #ifndef ANT_BPWR_LOG_ENABLED
 #define ANT_BPWR_LOG_ENABLED 1
 #endif
-// <o> ANT_BPWR_LOG_LEVEL  - Default Severity level
+// <o> ANT_BPWR_LOG_LEVEL  - Default Severity level    翻译：默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -186,7 +186,7 @@
 #define ANT_BPWR_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BPWR_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -198,18 +198,18 @@
 // <7=> Cyan 
 // <8=> White 
 
-#ifndef ANT_BPWR_INFO_COLOR
-#define ANT_BPWR_INFO_COLOR 0
+#ifndef ANT_BPWR_INFO_COLOR 
+#define ANT_BPWR_INFO_COLOR 0   
 #endif
 
 // </e>
 
-// <e> ANT_BPWR_COMMON_LOG_ENABLED - Enables logging of BPWR tracing common data.
+// <e> ANT_BPWR_COMMON_LOG_ENABLED - Enables logging of BPWR tracing common data.    翻译：ANT_BPWR_COMMON_LOG_ENABLED - 启用BPWR跟踪通用数据日志
 //==========================================================
 #ifndef ANT_BPWR_COMMON_LOG_ENABLED
 #define ANT_BPWR_COMMON_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_COMMON_LOG_LEVEL  - Default Severity level
+// <o> ANT_BPWR_COMMON_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_COMMON_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -221,7 +221,7 @@
 #define ANT_BPWR_COMMON_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_COMMON_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BPWR_COMMON_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_COMMON_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -239,12 +239,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_TORQUE_LOG_ENABLED - Enables logging of BPWR torque page in the module.
+// <e> ANT_BPWR_PAGE_TORQUE_LOG_ENABLED - Enables logging of BPWR torque page in the module.    翻译：ANT_BPWR_PAGE_TORQUE_LOG_ENABLED - 启用BPWR扭矩页面日志
 //==========================================================
 #ifndef ANT_BPWR_PAGE_TORQUE_LOG_ENABLED
 #define ANT_BPWR_PAGE_TORQUE_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_TORQUE_LOG_LEVEL  - Default Severity level
+// <o> ANT_BPWR_PAGE_TORQUE_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_TORQUE_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -256,7 +256,7 @@
 #define ANT_BPWR_PAGE_TORQUE_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_TORQUE_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BPWR_PAGE_TORQUE_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_TORQUE_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -274,12 +274,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_1_LOG_ENABLED - Enables logging of BPWR page 1 in the module.
+// <e> ANT_BPWR_PAGE_1_LOG_ENABLED - Enables logging of BPWR page 1 in the module.    翻译：ANT_BPWR_PAGE_1_LOG_ENABLED - 启用BPWR页面1日志
 //==========================================================
 #ifndef ANT_BPWR_PAGE_1_LOG_ENABLED
 #define ANT_BPWR_PAGE_1_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_1_LOG_LEVEL  - Default Severity level
+// <o> ANT_BPWR_PAGE_1_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_1_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -291,7 +291,7 @@
 #define ANT_BPWR_PAGE_1_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_1_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BPWR_PAGE_1_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_1_INFO_COLOR - ANSI转义码前缀   
  
 // <0=> Default 
 // <1=> Black 
@@ -309,12 +309,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_16_LOG_ENABLED - Enables logging of BPWR page 16 in the module.
+// <e> ANT_BPWR_PAGE_16_LOG_ENABLED - Enables logging of BPWR page 16 in the module.    翻译：ANT_BPWR_PAGE_16_LOG_ENABLED - 启用BPWR页面16日志
 //==========================================================
 #ifndef ANT_BPWR_PAGE_16_LOG_ENABLED
 #define ANT_BPWR_PAGE_16_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_16_LOG_LEVEL  - Default Severity level
+// <o> ANT_BPWR_PAGE_16_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_16_LOG_LEVEL -   默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -326,7 +326,7 @@
 #define ANT_BPWR_PAGE_16_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_16_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BPWR_PAGE_16_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_16_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -344,12 +344,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_17_LOG_ENABLED - Enables logging of BPWR page 17 in the module.
+// <e> ANT_BPWR_PAGE_17_LOG_ENABLED - Enables logging of BPWR page 17 in the module.    翻译：ANT_BPWR_PAGE_17_LOG_ENABLED - 启用BPWR页面17日志
 //==========================================================
 #ifndef ANT_BPWR_PAGE_17_LOG_ENABLED
 #define ANT_BPWR_PAGE_17_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_17_LOG_LEVEL  - Default Severity level
+// <o> ANT_BPWR_PAGE_17_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_17_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -361,7 +361,7 @@
 #define ANT_BPWR_PAGE_17_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_17_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BPWR_PAGE_17_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_17_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -379,12 +379,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_18_LOG_ENABLED - Enables logging of BPWR page 18 in the module.
+// <e> ANT_BPWR_PAGE_18_LOG_ENABLED - Enables logging of BPWR page 18 in the module.    翻译：ANT_BPWR_PAGE_18_LOG_ENABLED - 启用BPWR页面18日志
 //==========================================================
 #ifndef ANT_BPWR_PAGE_18_LOG_ENABLED
 #define ANT_BPWR_PAGE_18_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_18_LOG_LEVEL  - Default Severity level
+// <o> ANT_BPWR_PAGE_18_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_18_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -396,7 +396,7 @@
 #define ANT_BPWR_PAGE_18_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_18_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BPWR_PAGE_18_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_18_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -416,17 +416,17 @@
 
 // </e>
 
-// <e> ANT_BSC_ENABLED - ant_bsc - Bicycle Speed and Cadence Profile
+// <e> ANT_BSC_ENABLED - ant_bsc - Bicycle Speed and Cadence Profile    翻译：ANT_BSC_ENABLED - ant_bsc - 自行车速度和踏频配置文件
 //==========================================================
 #ifndef ANT_BSC_ENABLED
 #define ANT_BSC_ENABLED 0
 #endif
-// <e> ANT_BSC_LOG_ENABLED - Enables general logging in the module.
+// <e> ANT_BSC_LOG_ENABLED - Enables general logging in the module.    翻译：ANT_BSC_LOG_ENABLED - 启用通用日志模块
 //==========================================================
 #ifndef ANT_BSC_LOG_ENABLED
 #define ANT_BSC_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -438,7 +438,7 @@
 #define ANT_BSC_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -456,12 +456,12 @@
 
 // </e>
 
-// <e> ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED - Enables logging of BSC Combined page 0 in the module.
+// <e> ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED - Enables logging of BSC Combined page 0 in the module.    翻译：ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED - 启用BSC组合页面0日志
 //==========================================================
 #ifndef ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED
 #define ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -473,7 +473,7 @@
 #define ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_COMBINED_PAGE_0_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_COMBINED_PAGE_0_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_COMBINED_PAGE_0_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -491,12 +491,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_0_LOG_ENABLED - Enables logging of BSC page 0 in the module.
+// <e> ANT_BSC_PAGE_0_LOG_ENABLED - Enables logging of BSC page 0 in the module.    翻译：ANT_BSC_PAGE_0_LOG_ENABLED - 启用BSC页面0日志
 //==========================================================
 #ifndef ANT_BSC_PAGE_0_LOG_ENABLED
 #define ANT_BSC_PAGE_0_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_0_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_PAGE_0_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_PAGE_0_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -508,7 +508,7 @@
 #define ANT_BSC_PAGE_0_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_0_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_PAGE_0_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_PAGE_0_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -526,12 +526,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_1_LOG_ENABLED - Enables logging of BSC page 1 in the module.
+// <e> ANT_BSC_PAGE_1_LOG_ENABLED - Enables logging of BSC page 1 in the module.    翻译：ANT_BSC_PAGE_1_LOG_ENABLED - 启用BSC页面1日志
 //==========================================================
 #ifndef ANT_BSC_PAGE_1_LOG_ENABLED
 #define ANT_BSC_PAGE_1_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_1_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_PAGE_1_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_PAGE_1_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -543,7 +543,7 @@
 #define ANT_BSC_PAGE_1_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_1_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_PAGE_1_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_PAGE_1_INFO_COLOR - ANSI转义码前缀
  
 // <0=> Default 
 // <1=> Black 
@@ -561,12 +561,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_2_LOG_ENABLED - Enables logging of BSC page 2 in the module.
+// <e> ANT_BSC_PAGE_2_LOG_ENABLED - Enables logging of BSC page 2 in the module.    翻译：ANT_BSC_PAGE_2_LOG_ENABLED - 启用BSC页面2日志
 //==========================================================
 #ifndef ANT_BSC_PAGE_2_LOG_ENABLED
 #define ANT_BSC_PAGE_2_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_2_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_PAGE_2_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_PAGE_2_LOG_LEVEL - 默认严重级别
  
 // <0=> Off 
 // <1=> Error 
@@ -2488,12 +2488,12 @@
 
 // </e>
 
-// <e> SAADC_ENABLED - nrf_drv_saadc - SAADC peripheral driver
+// <e> SAADC_ENABLED - nrf_drv_saadc - SAADC peripheral driver      翻译：SAADC_ENABLED - nrf_drv_saadc - SAADC外设驱动
 //==========================================================
 #ifndef SAADC_ENABLED
 #define SAADC_ENABLED 1
 #endif
-// <o> SAADC_CONFIG_RESOLUTION  - Resolution
+// <o> SAADC_CONFIG_RESOLUTION  - Resolution    翻译：SAADC_CONFIG_RESOLUTION - 分辨率
  
 // <0=> 8 bit 
 // <1=> 10 bit 
@@ -2504,7 +2504,7 @@
 #define SAADC_CONFIG_RESOLUTION 2
 #endif
 
-// <o> SAADC_CONFIG_OVERSAMPLE  - Sample period
+// <o> SAADC_CONFIG_OVERSAMPLE  - Sample period    翻译：SAADC_CONFIG_OVERSAMPLE - 采样周期
  
 // <0=> Disabled 
 // <1=> 2x 
@@ -2520,17 +2520,17 @@
 #define SAADC_CONFIG_OVERSAMPLE 0
 #endif
 
-// <q> SAADC_CONFIG_LP_MODE  - Enabling low power mode
+// <q> SAADC_CONFIG_LP_MODE  - Enabling low power mode    翻译：SAADC_CONFIG_LP_MODE - 启用低功耗模式
  
 
 #ifndef SAADC_CONFIG_LP_MODE
 #define SAADC_CONFIG_LP_MODE 0
 #endif
 
-// <o> SAADC_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> SAADC_CONFIG_IRQ_PRIORITY  - Interrupt priority    翻译：SAADC_CONFIG_IRQ_PRIORITY - 中断优先级
  
 
-// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice    翻译：Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice - 优先级0,2 (nRF51)和0,1,4,5 (nRF52)为软设备保留
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 

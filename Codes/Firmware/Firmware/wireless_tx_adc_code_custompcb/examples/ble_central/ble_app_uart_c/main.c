@@ -63,7 +63,7 @@
 #define UUID32_SIZE             4                                       /**< 32位 UUID 的大小 (字节). */
 #define UUID128_SIZE            16                                      /**< 128位 UUID 的大小 (字节). */
 
-#define ECHOBACK_BLE_UART_DATA  0                                       /**< 是否将通过NUS接收到的数据回传给发送方. 0 表示禁用. */
+#define ECHOBACK_BLE_UART_DATA  1                                       /**< 是否将通过NUS接收到的数据回传给发送方. 0 表示禁用. */
 
 /***************************************************************************************************
  * @section SAADC DEFINES

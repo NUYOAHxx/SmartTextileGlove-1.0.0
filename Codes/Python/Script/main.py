@@ -279,6 +279,7 @@ if __name__ == '__main__':
                 # 保存增强模型评估结果
                 df_r2_augmented = pd.DataFrame(R2_augmented)
                 df_rmse_augmented = pd.DataFrame(RMSE_augmented)
+                
 
                 df_r2_augmented.to_csv("Results/r2_augmented_subject_"+str(subjectID)+"_hand_"+str(hand)+"_seed_"+str(randSeed)+".csv")
                 df_r2_augmented.describe().to_csv("Results/r2_augmented_summary_subject_"+str(subjectID)+"_hand_"+str(hand)+"_seed_"+str(randSeed)+".csv")
