@@ -38,6 +38,8 @@
 #include "app_error.h"
 #include "SEGGER_RTT.h"
 
+#define APP_SHUTDOWN_HANDLER_PRIORITY APP_IRQ_PRIORITY_LOW			
+
 /***************************************************************************************************
  * @section BLE DEFINES
  * @brief Bluetooth Low Energy (BLE) 全局宏定义.
@@ -232,7 +234,7 @@ static void db_disc_handler(ble_db_discovery_evt_t * p_evt)
  * @details This function takes a list of characters of length data_len and prints the characters out on UART.
  *          If @ref ECHOBACK_BLE_UART_DATA is set, the data is sent back to sender.
  */
-static void ble_nus_chars_received_uart_print(uint8_t * p_data, uint16_t data_len)
+static void ble_nus_chars_received_uart_print(uint8_t * p_data, uint16_t data_len)	BLE NUS接收到的数据处理函数
 {
 	ret_code_t ret_val;
 

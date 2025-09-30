@@ -49,35 +49,35 @@
 // <h> Board Support 翻译：板支持
 
 //==========================================================
-// <q> BSP_BTN_BLE_ENABLED  - bsp_btn_ble - Button Control for BLE    翻译：BSP_BTN_BLE_ENABLED - bsp_btn_ble - BLE按钮控制
+// <q> BSP_BTN_BLE_ENABLED  - bsp_btn_ble - Button Control for BLE    翻译：BSP_BTN_BLE_ENABLED - bsp_btn_ble - 是否启用蓝牙按钮控制 选了默认值0，即不启用
  
-
-#ifndef BSP_BTN_BLE_ENABLED
+#ifndef BSP_BTN_BLE_ENABLED 
 #define BSP_BTN_BLE_ENABLED 0
 #endif
 
 // </h> 
 //==========================================================
 
-// <h> nRF_ANT 翻译：nRF_ANT
+// <h> nRF_ANT  是否启用ANT功能 ANT协议是一种低功耗的无线通信协议，可以实现设备之间的通信
 
 //==========================================================
-// <e> ANTFS_ENABLED - ant_fs - ANT File Share module.    翻译：ANTFS_ENABLED - ant_fs - ANT文件共享模块
+// <e> ANTFS_ENABLED - ant_fs - ANT File Share module.    
 //==========================================================
 #ifndef ANTFS_ENABLED
 #define ANTFS_ENABLED 0
 #endif
-// <o> ANTFS_CONFIG_NETWORK_NUMBER - ANT-FS network number. 翻译：ANTFS_CONFIG_NETWORK_NUMBER - ANT-FS网络编号
+// <o> ANTFS_CONFIG_NETWORK_NUMBER - ANT-FS network number.     ANT-FS网络编号是ANT-FS网络的唯一标识符  选了默认值0，即0
 #ifndef ANTFS_CONFIG_NETWORK_NUMBER
 #define ANTFS_CONFIG_NETWORK_NUMBER 0
 #endif
 
-// <o> ANTFS_CONFIG_CHANNEL_NUMBER - ANT-FS channel number. 翻译：ANTFS_CONFIG_CHANNEL_NUMBER - ANT-FS通道编号
+// <o> ANTFS_CONFIG_CHANNEL_NUMBER - ANT-FS channel number.     ANT-FS通道编号是ANT-FS通道的唯一标识符 选了默认值0，即0
 #ifndef ANTFS_CONFIG_CHANNEL_NUMBER
 #define ANTFS_CONFIG_CHANNEL_NUMBER 0
 #endif
 
-// <o> ANTFS_CONFIG_PAIRING_TIMEOUT - Pairing timeout - how long the UI will wait for a response to a pairing request before switching to the link layer, in seconds. 翻译：ANTFS_CONFIG_PAIRING_TIMEOUT - 配对超时 - 在切换到链路层之前，UI将等待配对请求的响应时间，以秒为单位
+// <o> ANTFS_CONFIG_PAIRING_TIMEOUT - Pairing timeout - how long the UI will wait for a response to a pairing request before switching to the link layer, in seconds. 
+// 翻译：ANTFS_CONFIG_PAIRING_TIMEOUT - 配对超时 - 在切换到链路层之前，UI将等待配对请求的响应时间，以秒为单位 选了默认值120，即120秒
 #ifndef ANTFS_CONFIG_PAIRING_TIMEOUT
 #define ANTFS_CONFIG_PAIRING_TIMEOUT 120
 #endif
@@ -87,17 +87,17 @@
 #define ANTFS_CONFIG_LINK_COMMAND_TIMEOUT 10
 #endif
 
-// <o> ANTFS_CONFIG_TRANS_TYPE - ANT-FS Transmission Type. 翻译：ANTFS_CONFIG_TRANS_TYPE - ANT-FS传输类型
+// <o> ANTFS_CONFIG_TRANS_TYPE - ANT-FS Transmission Type.  ANT-FS传输类型是ANT-FS传输的类型，选了默认值10，即广播传输
 #ifndef ANTFS_CONFIG_TRANS_TYPE
 #define ANTFS_CONFIG_TRANS_TYPE 10
 #endif
 
-// <o> ANTFS_CONFIG_DEVICE_TYPE - ANT device type for channel configuration. 翻译：ANTFS_CONFIG_DEVICE_TYPE - ANT设备类型用于通道配置
+// <o> ANTFS_CONFIG_DEVICE_TYPE - ANT device type for channel configuration.  ANT设备类型用于通道配置，选了默认值1，即主设备
 #ifndef ANTFS_CONFIG_DEVICE_TYPE
 #define ANTFS_CONFIG_DEVICE_TYPE 1
 #endif
 
-// <o> ANTFS_CONFIG_BEACON_STATUS_PERIOD  - ANT-FS Beacon Message Period.    翻译：ANTFS_CONFIG_BEACON_STATUS_PERIOD - ANT-FS信标消息周期   
+// <o> ANTFS_CONFIG_BEACON_STATUS_PERIOD  - ANT-FS Beacon Message Period.     ANT-FS信标消息周期是ANT-FS信标消息的周期，选了默认值3，即4Hz
  
 // <0=> 0.5 Hz 
 // <1=> 1 Hz 
@@ -109,7 +109,7 @@
 #define ANTFS_CONFIG_BEACON_STATUS_PERIOD 3
 #endif
 
-// <o> ANTFS_CONFIG_TRANSMIT_POWER  - ANT Transmit Power.    翻译：ANTFS_CONFIG_TRANSMIT_POWER - ANT传输功率
+// <o> ANTFS_CONFIG_TRANSMIT_POWER  - ANT Transmit Power.     ANT传输功率是ANT传输的功率，选了默认值3，即0dBm
  
 // <0=> Lowest ANT Tx power level setting. (-20dBm) 
 // <1=> ANT Tx power > Lvl 0. (-12dBm) 
@@ -122,7 +122,7 @@
 #define ANTFS_CONFIG_TRANSMIT_POWER 3
 #endif
 
-// <o> ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER - ANT Custom Transmit Power. 翻译：ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER - ANT自定义传输功率
+// <o> ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER - ANT Custom Transmit Power.  ANT自定义传输功率是ANT自定义传输的功率，选了默认值0，即0dBm
 #ifndef ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER
 #define ANTFS_CONFIG_CUSTOM_TRANSMIT_POWER 0
 #endif
@@ -148,14 +148,14 @@
 #define ANTFS_CONFIG_AUTH_TYPE_PASSTHROUGH_ENABLED 0
 #endif
 
-// <q> ANTFS_CONFIG_UPLOAD_ENABLED  - Support upload operation.    翻译：ANTFS_CONFIG_UPLOAD_ENABLED - 支持上传操作
+// <q> ANTFS_CONFIG_UPLOAD_ENABLED  - Support upload operation.     选了默认值0，即不支持上传操作
  
 
 #ifndef ANTFS_CONFIG_UPLOAD_ENABLED
 #define ANTFS_CONFIG_UPLOAD_ENABLED 0
 #endif
 
-// <q> ANTFS_CONFIG_DEBUG_LED_ENABLED  - Enables LED debug in the module.    翻译：ANTFS_CONFIG_DEBUG_LED_ENABLED - 启用LED调试模块
+// <q> ANTFS_CONFIG_DEBUG_LED_ENABLED  - Enables LED debug in the module.    翻译：ANTFS_CONFIG_DEBUG_LED_ENABLED - 启用LED调试模块 选了默认值0，即不启用
  
 
 #ifndef ANTFS_CONFIG_DEBUG_LED_ENABLED
@@ -164,17 +164,17 @@
 
 // </e>
 
-// <e> ANT_BPWR_ENABLED - ant_bpwr - Bicycle Power Profile    翻译：ANT_BPWR_ENABLED - ant_bpwr - 自行车功率配置文件
+// <e> ANT_BPWR_ENABLED - ant_bpwr - Bicycle Power Profile     BPWR功率配置文件 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_ENABLED
 #define ANT_BPWR_ENABLED 0
 #endif
-// <e> ANT_BPWR_LOG_ENABLED - Enables general logging in the module.    翻译：启用通用日志模块
+// <e> ANT_BPWR_LOG_ENABLED - Enables general logging in the module.    启用通用日志模块 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_LOG_ENABLED
 #define ANT_BPWR_LOG_ENABLED 1
 #endif
-// <o> ANT_BPWR_LOG_LEVEL  - Default Severity level    翻译：默认严重级别
+// <o> ANT_BPWR_LOG_LEVEL  - Default Severity level    默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -186,7 +186,7 @@
 #define ANT_BPWR_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BPWR_INFO_COLOR  - ANSI escape code prefix.      ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -204,12 +204,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_COMMON_LOG_ENABLED - Enables logging of BPWR tracing common data.    翻译：ANT_BPWR_COMMON_LOG_ENABLED - 启用BPWR跟踪通用数据日志
+// <e> ANT_BPWR_COMMON_LOG_ENABLED - Enables logging of BPWR tracing common data.    BPWR跟踪通用数据日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_COMMON_LOG_ENABLED
 #define ANT_BPWR_COMMON_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_COMMON_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_COMMON_LOG_LEVEL - 默认严重级别
+// <o> ANT_BPWR_COMMON_LOG_LEVEL  - Default Severity level      ANT_BPWR_COMMON_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -221,7 +221,7 @@
 #define ANT_BPWR_COMMON_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_COMMON_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_COMMON_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BPWR_COMMON_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -239,12 +239,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_TORQUE_LOG_ENABLED - Enables logging of BPWR torque page in the module.    翻译：ANT_BPWR_PAGE_TORQUE_LOG_ENABLED - 启用BPWR扭矩页面日志
+// <e> ANT_BPWR_PAGE_TORQUE_LOG_ENABLED - Enables logging of BPWR torque page in the module.    BPWR扭矩页面日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_PAGE_TORQUE_LOG_ENABLED
 #define ANT_BPWR_PAGE_TORQUE_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_TORQUE_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_TORQUE_LOG_LEVEL - 默认严重级别
+// <o> ANT_BPWR_PAGE_TORQUE_LOG_LEVEL  - Default Severity level     ANT_BPWR_PAGE_TORQUE_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -256,7 +256,7 @@
 #define ANT_BPWR_PAGE_TORQUE_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_TORQUE_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_TORQUE_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BPWR_PAGE_TORQUE_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -274,12 +274,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_1_LOG_ENABLED - Enables logging of BPWR page 1 in the module.    翻译：ANT_BPWR_PAGE_1_LOG_ENABLED - 启用BPWR页面1日志
+// <e> ANT_BPWR_PAGE_1_LOG_ENABLED - Enables logging of BPWR page 1 in the module.    BPWR页面1日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_PAGE_1_LOG_ENABLED
 #define ANT_BPWR_PAGE_1_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_1_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_1_LOG_LEVEL - 默认严重级别
+// <o> ANT_BPWR_PAGE_1_LOG_LEVEL  - Default Severity level     ANT_BPWR_PAGE_1_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -291,7 +291,7 @@
 #define ANT_BPWR_PAGE_1_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_1_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_1_INFO_COLOR - ANSI转义码前缀   
+// <o> ANT_BPWR_PAGE_1_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -309,12 +309,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_16_LOG_ENABLED - Enables logging of BPWR page 16 in the module.    翻译：ANT_BPWR_PAGE_16_LOG_ENABLED - 启用BPWR页面16日志
+// <e> ANT_BPWR_PAGE_16_LOG_ENABLED - Enables logging of BPWR page 16 in the module.    BPWR页面16日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_PAGE_16_LOG_ENABLED
 #define ANT_BPWR_PAGE_16_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_16_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_16_LOG_LEVEL -   默认严重级别
+// <o> ANT_BPWR_PAGE_16_LOG_LEVEL  - Default Severity level     ANT_BPWR_PAGE_16_LOG_LEVEL -   默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -326,7 +326,7 @@
 #define ANT_BPWR_PAGE_16_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_16_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_16_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BPWR_PAGE_16_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -344,12 +344,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_17_LOG_ENABLED - Enables logging of BPWR page 17 in the module.    翻译：ANT_BPWR_PAGE_17_LOG_ENABLED - 启用BPWR页面17日志
+// <e> ANT_BPWR_PAGE_17_LOG_ENABLED - Enables logging of BPWR page 17 in the module.    BPWR页面17日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_PAGE_17_LOG_ENABLED
 #define ANT_BPWR_PAGE_17_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_17_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_17_LOG_LEVEL - 默认严重级别
+// <o> ANT_BPWR_PAGE_17_LOG_LEVEL  - Default Severity level     ANT_BPWR_PAGE_17_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -361,7 +361,7 @@
 #define ANT_BPWR_PAGE_17_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_17_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_17_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BPWR_PAGE_17_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -379,12 +379,12 @@
 
 // </e>
 
-// <e> ANT_BPWR_PAGE_18_LOG_ENABLED - Enables logging of BPWR page 18 in the module.    翻译：ANT_BPWR_PAGE_18_LOG_ENABLED - 启用BPWR页面18日志
+// <e> ANT_BPWR_PAGE_18_LOG_ENABLED - Enables logging of BPWR page 18 in the module.    BPWR页面18日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BPWR_PAGE_18_LOG_ENABLED
 #define ANT_BPWR_PAGE_18_LOG_ENABLED 0
 #endif
-// <o> ANT_BPWR_PAGE_18_LOG_LEVEL  - Default Severity level    翻译：ANT_BPWR_PAGE_18_LOG_LEVEL - 默认严重级别
+// <o> ANT_BPWR_PAGE_18_LOG_LEVEL  - Default Severity level     ANT_BPWR_PAGE_18_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -396,7 +396,7 @@
 #define ANT_BPWR_PAGE_18_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BPWR_PAGE_18_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BPWR_PAGE_18_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BPWR_PAGE_18_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -416,17 +416,17 @@
 
 // </e>
 
-// <e> ANT_BSC_ENABLED - ant_bsc - Bicycle Speed and Cadence Profile    翻译：ANT_BSC_ENABLED - ant_bsc - 自行车速度和踏频配置文件
+// <e> ANT_BSC_ENABLED - ant_bsc - Bicycle Speed and Cadence Profile    自行车速度和踏频配置文件 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_ENABLED
 #define ANT_BSC_ENABLED 0
 #endif
-// <e> ANT_BSC_LOG_ENABLED - Enables general logging in the module.    翻译：ANT_BSC_LOG_ENABLED - 启用通用日志模块
+// <e> ANT_BSC_LOG_ENABLED - Enables general logging in the module.    启用通用日志模块 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_LOG_ENABLED
 #define ANT_BSC_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_LOG_LEVEL - 默认严重级别
+// <o> ANT_BSC_LOG_LEVEL  - Default Severity level     ANT_BSC_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -438,7 +438,7 @@
 #define ANT_BSC_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BSC_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -456,12 +456,12 @@
 
 // </e>
 
-// <e> ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED - Enables logging of BSC Combined page 0 in the module.    翻译：ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED - 启用BSC组合页面0日志
+// <e> ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED - Enables logging of BSC Combined page 0 in the module.    BSC组合页面0日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED
 #define ANT_BSC_COMBINED_PAGE_0_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL - 默认严重级别
+// <o> ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL  - Default Severity level     ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -473,7 +473,7 @@
 #define ANT_BSC_COMBINED_PAGE_0_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_COMBINED_PAGE_0_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_COMBINED_PAGE_0_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BSC_COMBINED_PAGE_0_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -491,12 +491,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_0_LOG_ENABLED - Enables logging of BSC page 0 in the module.    翻译：ANT_BSC_PAGE_0_LOG_ENABLED - 启用BSC页面0日志
+// <e> ANT_BSC_PAGE_0_LOG_ENABLED - Enables logging of BSC page 0 in the module.    BSC页面0日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_PAGE_0_LOG_ENABLED
 #define ANT_BSC_PAGE_0_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_0_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_PAGE_0_LOG_LEVEL - 默认严重级别
+// <o> ANT_BSC_PAGE_0_LOG_LEVEL  - Default Severity level     ANT_BSC_PAGE_0_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -508,7 +508,7 @@
 #define ANT_BSC_PAGE_0_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_0_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_PAGE_0_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BSC_PAGE_0_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -526,12 +526,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_1_LOG_ENABLED - Enables logging of BSC page 1 in the module.    翻译：ANT_BSC_PAGE_1_LOG_ENABLED - 启用BSC页面1日志
+// <e> ANT_BSC_PAGE_1_LOG_ENABLED - Enables logging of BSC page 1 in the module.   BSC页面1日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_PAGE_1_LOG_ENABLED
 #define ANT_BSC_PAGE_1_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_1_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_PAGE_1_LOG_LEVEL - 默认严重级别
+// <o> ANT_BSC_PAGE_1_LOG_LEVEL  - Default Severity level     ANT_BSC_PAGE_1_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -543,7 +543,7 @@
 #define ANT_BSC_PAGE_1_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_1_INFO_COLOR  - ANSI escape code prefix.    翻译：ANT_BSC_PAGE_1_INFO_COLOR - ANSI转义码前缀
+// <o> ANT_BSC_PAGE_1_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -561,12 +561,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_2_LOG_ENABLED - Enables logging of BSC page 2 in the module.    翻译：ANT_BSC_PAGE_2_LOG_ENABLED - 启用BSC页面2日志
+// <e> ANT_BSC_PAGE_2_LOG_ENABLED - Enables logging of BSC page 2 in the module.    BSC页面2日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_PAGE_2_LOG_ENABLED
 #define ANT_BSC_PAGE_2_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_2_LOG_LEVEL  - Default Severity level    翻译：ANT_BSC_PAGE_2_LOG_LEVEL - 默认严重级别
+// <o> ANT_BSC_PAGE_2_LOG_LEVEL  - Default Severity level     ANT_BSC_PAGE_2_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -578,7 +578,7 @@
 #define ANT_BSC_PAGE_2_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_2_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_PAGE_2_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -596,12 +596,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_3_LOG_ENABLED - Enables logging of BSC page 3 in the module.
+// <e> ANT_BSC_PAGE_3_LOG_ENABLED - Enables logging of BSC page 3 in the module.    BSC页面3日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_PAGE_3_LOG_ENABLED
 #define ANT_BSC_PAGE_3_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_3_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_PAGE_3_LOG_LEVEL  - Default Severity level     ANT_BSC_PAGE_3_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -613,7 +613,7 @@
 #define ANT_BSC_PAGE_3_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_3_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_PAGE_3_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -631,12 +631,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_4_LOG_ENABLED - Enables logging of BSC page 4 in the module.
+// <e> ANT_BSC_PAGE_4_LOG_ENABLED - Enables logging of BSC page 4 in the module.    BSC页面4日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_PAGE_4_LOG_ENABLED
 #define ANT_BSC_PAGE_4_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_4_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_PAGE_4_LOG_LEVEL  - Default Severity level     ANT_BSC_PAGE_4_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -648,7 +648,7 @@
 #define ANT_BSC_PAGE_4_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_4_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_PAGE_4_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认  
  
 // <0=> Default 
 // <1=> Black 
@@ -666,12 +666,12 @@
 
 // </e>
 
-// <e> ANT_BSC_PAGE_5_LOG_ENABLED - Enables logging of BSC page 5 in the module.
+// <e> ANT_BSC_PAGE_5_LOG_ENABLED - Enables logging of BSC page 5 in the module.    BSC页面5日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_BSC_PAGE_5_LOG_ENABLED
 #define ANT_BSC_PAGE_5_LOG_ENABLED 0
 #endif
-// <o> ANT_BSC_PAGE_5_LOG_LEVEL  - Default Severity level
+// <o> ANT_BSC_PAGE_5_LOG_LEVEL  - Default Severity level     ANT_BSC_PAGE_5_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -683,7 +683,7 @@
 #define ANT_BSC_PAGE_5_LOG_LEVEL 3
 #endif
 
-// <o> ANT_BSC_PAGE_5_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_BSC_PAGE_5_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -703,24 +703,24 @@
 
 // </e>
 
-// <q> ANT_CHANNEL_CONFIG_ENABLED  - ant_channel_config - ANT common channel configuration
+// <q> ANT_CHANNEL_CONFIG_ENABLED  - ant_channel_config - ANT common channel configuration  ant通用通道配置 选了默认值0，即不启用
  
 
 #ifndef ANT_CHANNEL_CONFIG_ENABLED
 #define ANT_CHANNEL_CONFIG_ENABLED 0
 #endif
 
-// <e> ANT_COMMON_PAGE_70_ENABLED - ant_common_page_70 - ANT+ common page 70
+// <e> ANT_COMMON_PAGE_70_ENABLED - ant_common_page_70 - ANT+ common page 70  ANT+通用页面70 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_COMMON_PAGE_70_ENABLED
 #define ANT_COMMON_PAGE_70_ENABLED 0
 #endif
-// <e> ANT_COMMON_PAGE_70_LOG_ENABLED - Enables logging of common page 70 in the module.
+// <e> ANT_COMMON_PAGE_70_LOG_ENABLED - Enables logging of common page 70 in the module.    ANT+通用页面70日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_COMMON_PAGE_70_LOG_ENABLED
 #define ANT_COMMON_PAGE_70_LOG_ENABLED 0
 #endif
-// <o> ANT_COMMON_PAGE_70_LOG_LEVEL  - Default Severity level
+// <o> ANT_COMMON_PAGE_70_LOG_LEVEL  - Default Severity level     ANT_COMMON_PAGE_70_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -732,7 +732,7 @@
 #define ANT_COMMON_PAGE_70_LOG_LEVEL 3
 #endif
 
-// <o> ANT_COMMON_PAGE_70_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_COMMON_PAGE_70_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -752,17 +752,17 @@
 
 // </e>
 
-// <e> ANT_COMMON_PAGE_80_ENABLED - ant_common_page_80 - ANT+ common page 80
+// <e> ANT_COMMON_PAGE_80_ENABLED - ant_common_page_80 - ANT+ common page 80  ANT+通用页面80 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_COMMON_PAGE_80_ENABLED
 #define ANT_COMMON_PAGE_80_ENABLED 0
 #endif
-// <e> ANT_COMMON_PAGE_80_LOG_ENABLED - Enables logging of common page 80 in the module.
+// <e> ANT_COMMON_PAGE_80_LOG_ENABLED - Enables logging of common page 80 in the module.    ANT+通用页面80日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_COMMON_PAGE_80_LOG_ENABLED
 #define ANT_COMMON_PAGE_80_LOG_ENABLED 0
 #endif
-// <o> ANT_COMMON_PAGE_80_LOG_LEVEL  - Default Severity level
+// <o> ANT_COMMON_PAGE_80_LOG_LEVEL  - Default Severity level     ANT_COMMON_PAGE_80_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -774,7 +774,7 @@
 #define ANT_COMMON_PAGE_80_LOG_LEVEL 3
 #endif
 
-// <o> ANT_COMMON_PAGE_80_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_COMMON_PAGE_80_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -794,17 +794,17 @@
 
 // </e>
 
-// <e> ANT_COMMON_PAGE_81_ENABLED - ant_common_page_81 - ANT+ common page 81
+// <e> ANT_COMMON_PAGE_81_ENABLED - ant_common_page_81 - ANT+ common page 81  ANT+通用页面81 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_COMMON_PAGE_81_ENABLED
 #define ANT_COMMON_PAGE_81_ENABLED 0
 #endif
-// <e> ANT_COMMON_PAGE_81_LOG_ENABLED - Enables logging of common page 81 in the module.
+// <e> ANT_COMMON_PAGE_81_LOG_ENABLED - Enables logging of common page 81 in the module.    ANT+通用页面81日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_COMMON_PAGE_81_LOG_ENABLED
 #define ANT_COMMON_PAGE_81_LOG_ENABLED 0
 #endif
-// <o> ANT_COMMON_PAGE_81_LOG_LEVEL  - Default Severity level
+// <o> ANT_COMMON_PAGE_81_LOG_LEVEL  - Default Severity level     ANT_COMMON_PAGE_81_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -816,7 +816,7 @@
 #define ANT_COMMON_PAGE_81_LOG_LEVEL 3
 #endif
 
-// <o> ANT_COMMON_PAGE_81_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_COMMON_PAGE_81_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -836,24 +836,24 @@
 
 // </e>
 
-// <q> ANT_ENCRYPT_CONFIG_ENABLED  - ant_encrypt_config - Cryptographic ANT stack configuration
+// <q> ANT_ENCRYPT_CONFIG_ENABLED  - ant_encrypt_config - Cryptographic ANT stack configuration 加密ANT堆栈配置 选了默认值0，即不启用
  
 
 #ifndef ANT_ENCRYPT_CONFIG_ENABLED
 #define ANT_ENCRYPT_CONFIG_ENABLED 0
 #endif
 
-// <e> ANT_HRM_ENABLED - ant_hrm - Heart Rate Monitor Profile
+// <e> ANT_HRM_ENABLED - ant_hrm - Heart Rate Monitor Profile 心率监测器配置文件 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_HRM_ENABLED
 #define ANT_HRM_ENABLED 0
 #endif
-// <e> ANT_HRM_LOG_ENABLED - Enables general logging in the module.
+// <e> ANT_HRM_LOG_ENABLED - Enables general logging in the module.   启用通用日志模块 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_HRM_LOG_ENABLED
 #define ANT_HRM_LOG_ENABLED 0
 #endif
-// <o> ANT_HRM_LOG_LEVEL  - Default Severity level
+// <o> ANT_HRM_LOG_LEVEL  - Default Severity level     ANT_HRM_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -865,7 +865,7 @@
 #define ANT_HRM_LOG_LEVEL 3
 #endif
 
-// <o> ANT_HRM_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_HRM_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -883,12 +883,12 @@
 
 // </e>
 
-// <e> ANT_HRM_PAGE_0_LOG_ENABLED - Enables logging of HRM page 0 in the module.
+// <e> ANT_HRM_PAGE_0_LOG_ENABLED - Enables logging of HRM page 0 in the module.   心率监测器页面0日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_HRM_PAGE_0_LOG_ENABLED
 #define ANT_HRM_PAGE_0_LOG_ENABLED 0
 #endif
-// <o> ANT_HRM_PAGE_0_LOG_LEVEL  - Default Severity level
+// <o> ANT_HRM_PAGE_0_LOG_LEVEL  - Default Severity level     ANT_HRM_PAGE_0_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -900,7 +900,7 @@
 #define ANT_HRM_PAGE_0_LOG_LEVEL 3
 #endif
 
-// <o> ANT_HRM_PAGE_0_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_HRM_PAGE_0_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -918,12 +918,12 @@
 
 // </e>
 
-// <e> ANT_HRM_PAGE_1_LOG_ENABLED - Enables logging of HRM page 1 in the module.
+// <e> ANT_HRM_PAGE_1_LOG_ENABLED - Enables logging of HRM page 1 in the module.   心率监测器页面1日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_HRM_PAGE_1_LOG_ENABLED
 #define ANT_HRM_PAGE_1_LOG_ENABLED 0
 #endif
-// <o> ANT_HRM_PAGE_1_LOG_LEVEL  - Default Severity level
+// <o> ANT_HRM_PAGE_1_LOG_LEVEL  - Default Severity level     ANT_HRM_PAGE_1_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -935,7 +935,7 @@
 #define ANT_HRM_PAGE_1_LOG_LEVEL 3
 #endif
 
-// <o> ANT_HRM_PAGE_1_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_HRM_PAGE_1_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -953,12 +953,12 @@
 
 // </e>
 
-// <e> ANT_HRM_PAGE_2_LOG_ENABLED - Enables logging of HRM page 2 in the module.
+// <e> ANT_HRM_PAGE_2_LOG_ENABLED - Enables logging of HRM page 2 in the module.   心率监测器页面2日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_HRM_PAGE_2_LOG_ENABLED
 #define ANT_HRM_PAGE_2_LOG_ENABLED 0
 #endif
-// <o> ANT_HRM_PAGE_2_LOG_LEVEL  - Default Severity level
+// <o> ANT_HRM_PAGE_2_LOG_LEVEL  - Default Severity level     ANT_HRM_PAGE_2_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -970,7 +970,7 @@
 #define ANT_HRM_PAGE_2_LOG_LEVEL 3
 #endif
 
-// <o> ANT_HRM_PAGE_2_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_HRM_PAGE_2_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -988,12 +988,12 @@
 
 // </e>
 
-// <e> ANT_HRM_PAGE_3_LOG_ENABLED - Enables logging of HRM page 3 in the module.
+// <e> ANT_HRM_PAGE_3_LOG_ENABLED - Enables logging of HRM page 3 in the module.   心率监测器页面3日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_HRM_PAGE_3_LOG_ENABLED
 #define ANT_HRM_PAGE_3_LOG_ENABLED 0
 #endif
-// <o> ANT_HRM_PAGE_3_LOG_LEVEL  - Default Severity level
+// <o> ANT_HRM_PAGE_3_LOG_LEVEL  - Default Severity level     ANT_HRM_PAGE_3_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -1005,7 +1005,7 @@
 #define ANT_HRM_PAGE_3_LOG_LEVEL 3
 #endif
 
-// <o> ANT_HRM_PAGE_3_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_HRM_PAGE_3_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -1023,12 +1023,12 @@
 
 // </e>
 
-// <e> ANT_HRM_PAGE_4_LOG_ENABLED - Enables logging of HRM page 4 in the module.
+// <e> ANT_HRM_PAGE_4_LOG_ENABLED - Enables logging of HRM page 4 in the module.   心率监测器页面4日志 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_HRM_PAGE_4_LOG_ENABLED
 #define ANT_HRM_PAGE_4_LOG_ENABLED 0
 #endif
-// <o> ANT_HRM_PAGE_4_LOG_LEVEL  - Default Severity level
+// <o> ANT_HRM_PAGE_4_LOG_LEVEL  - Default Severity level     ANT_HRM_PAGE_4_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -1040,7 +1040,7 @@
 #define ANT_HRM_PAGE_4_LOG_LEVEL 3
 #endif
 
-// <o> ANT_HRM_PAGE_4_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_HRM_PAGE_4_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -1060,31 +1060,31 @@
 
 // </e>
 
-// <q> ANT_KEY_MANAGER_ENABLED  - ant_key_manager - Software Component
+// <q> ANT_KEY_MANAGER_ENABLED  - ant_key_manager - Software Component ant软件组件 选了默认值0，即不启用
  
 
 #ifndef ANT_KEY_MANAGER_ENABLED
 #define ANT_KEY_MANAGER_ENABLED 0
 #endif
 
-// <q> ANT_REQUEST_CONTROLLER_ENABLED  - ant_request_controller - ANT+ request controller
+// <q> ANT_REQUEST_CONTROLLER_ENABLED  - ant_request_controller - ANT+ request controller ANT+请求控制器 选了默认值0，即不启用
  
 
 #ifndef ANT_REQUEST_CONTROLLER_ENABLED
 #define ANT_REQUEST_CONTROLLER_ENABLED 0
 #endif
 
-// <e> ANT_SDM_ENABLED - ant_sdm - Stride Based Speed and Distance Monitor Profile
+// <e> ANT_SDM_ENABLED - ant_sdm - Stride Based Speed and Distance Monitor Profile 步幅速度和距离监测器配置文件 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_SDM_ENABLED
 #define ANT_SDM_ENABLED 0
 #endif
-// <e> ANT_SDM_LOG_ENABLED - Enables general logging in the module.
+// <e> ANT_SDM_LOG_ENABLED - Enables general logging in the module.   启用通用日志模块 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_SDM_LOG_ENABLED
 #define ANT_SDM_LOG_ENABLED 0
 #endif
-// <o> ANT_SDM_LOG_LEVEL  - Default Severity level
+// <o> ANT_SDM_LOG_LEVEL  - Default Severity level     ANT_SDM_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -1096,7 +1096,7 @@
 #define ANT_SDM_LOG_LEVEL 3
 #endif
 
-// <o> ANT_SDM_INFO_COLOR  - ANSI escape code prefix.
+// <o> ANT_SDM_INFO_COLOR  - ANSI escape code prefix.    ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -1116,19 +1116,19 @@
 
 // </e>
 
-// <e> ANT_SEARCH_CONFIG_ENABLED - ant_search_config - ANT common search configuration
+// <e> ANT_SEARCH_CONFIG_ENABLED - ant_search_config - ANT common search configuration ANT通用搜索配置 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_SEARCH_CONFIG_ENABLED
 #define ANT_SEARCH_CONFIG_ENABLED 0
 #endif
-// <o> ANT_DEFAULT_LOW_PRIORITY_TIMEOUT - Default low priority search time-out.  <0-255> 
+// <o> ANT_DEFAULT_LOW_PRIORITY_TIMEOUT - Default low priority search time-out.  <0-255>  默认低优先级搜索超时时间 选了默认值2，即2秒
 
 
 #ifndef ANT_DEFAULT_LOW_PRIORITY_TIMEOUT
 #define ANT_DEFAULT_LOW_PRIORITY_TIMEOUT 2
 #endif
 
-// <o> ANT_DEFAULT_HIGH_PRIORITY_TIMEOUT - Default high priority search time-out.  <0-255> 
+// <o> ANT_DEFAULT_HIGH_PRIORITY_TIMEOUT - Default high priority search time-out.  <0-255>  默认高优先级搜索超时时间 选了默认值10，即10秒
 
 
 #ifndef ANT_DEFAULT_HIGH_PRIORITY_TIMEOUT
@@ -1137,39 +1137,39 @@
 
 // </e>
 
-// <e> ANT_STACK_CONFIG_ENABLED - ant_stack_config - Common ANT stack configuration
+// <e> ANT_STACK_CONFIG_ENABLED - ant_stack_config - Common ANT stack configuration ANT堆栈配置 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_STACK_CONFIG_ENABLED
 #define ANT_STACK_CONFIG_ENABLED 0
 #endif
-// <o> ANT_CONFIG_TOTAL_CHANNELS_ALLOCATED - Allocated ANT channels 
+// <o> ANT_CONFIG_TOTAL_CHANNELS_ALLOCATED - Allocated ANT channels  分配ANT通道 选了默认值0，即0
 #ifndef ANT_CONFIG_TOTAL_CHANNELS_ALLOCATED
 #define ANT_CONFIG_TOTAL_CHANNELS_ALLOCATED 0
 #endif
 
-// <o> ANT_CONFIG_ENCRYPTED_CHANNELS - Encrypted ANT channels 
+// <o> ANT_CONFIG_ENCRYPTED_CHANNELS - Encrypted ANT channels  加密ANT通道 选了默认值0，即0
 #ifndef ANT_CONFIG_ENCRYPTED_CHANNELS
 #define ANT_CONFIG_ENCRYPTED_CHANNELS 0
 #endif
 
-// <o> ANT_CONFIG_EVENT_QUEUE_SIZE - Event queue size 
+// <o> ANT_CONFIG_EVENT_QUEUE_SIZE - Event queue size  事件队列大小 选了默认值32，即32  
 #ifndef ANT_CONFIG_EVENT_QUEUE_SIZE
 #define ANT_CONFIG_EVENT_QUEUE_SIZE 32
 #endif
 
-// <o> ANT_CONFIG_BURST_QUEUE_SIZE - ANT burst queue size 
+// <o> ANT_CONFIG_BURST_QUEUE_SIZE - ANT burst queue size  ANT突发队列大小 选了默认值128，即128  
 #ifndef ANT_CONFIG_BURST_QUEUE_SIZE
 #define ANT_CONFIG_BURST_QUEUE_SIZE 128
 #endif
 
 // </e>
 
-// <e> ANT_STATE_INDICATOR_ENABLED - ant_state_indicator - ANT state indicator using BSP
+// <e> ANT_STATE_INDICATOR_ENABLED - ant_state_indicator - ANT state indicator using BSP ANT状态指示器 选了默认值0，即不启用
 //==========================================================
 #ifndef ANT_STATE_INDICATOR_ENABLED
 #define ANT_STATE_INDICATOR_ENABLED 0
 #endif
-// <o> ANT_STATE_INDICATOR_CONFIG_SHUTDOWN_HANDLER_PRIORITY - Shutdown observer priority. 
+// <o> ANT_STATE_INDICATOR_CONFIG_SHUTDOWN_HANDLER_PRIORITY - Shutdown observer priority.  关机观察者优先级 选了默认值1，即1
 #ifndef ANT_STATE_INDICATOR_CONFIG_SHUTDOWN_HANDLER_PRIORITY
 #define ANT_STATE_INDICATOR_CONFIG_SHUTDOWN_HANDLER_PRIORITY 1
 #endif
@@ -1179,43 +1179,43 @@
 // </h> 
 //==========================================================
 
-// <h> nRF_BLE 
+// <h> nRF_BLE  nRF_BLE 
 
 //==========================================================
-// <q> BLE_ADVERTISING_ENABLED  - ble_advertising - Advertising module
+// <q> BLE_ADVERTISING_ENABLED  - ble_advertising - Advertising module  BLE广告模块 选了默认值0，即不启用
  
 
 #ifndef BLE_ADVERTISING_ENABLED
 #define BLE_ADVERTISING_ENABLED 0
 #endif
 
-// <q> BLE_DTM_ENABLED  - ble_dtm - Module for testing RF/PHY using DTM commands
+// <q> BLE_DTM_ENABLED  - ble_dtm - Module for testing RF/PHY using DTM commands  BLE_DTM_ENABLED - 模块用于使用DTM命令测试RF/PHY 选了默认值0，即不启用
  
 
 #ifndef BLE_DTM_ENABLED
 #define BLE_DTM_ENABLED 0
 #endif
 
-// <q> BLE_RACP_ENABLED  - ble_racp - Record Access Control Point library
+// <q> BLE_RACP_ENABLED  - ble_racp - Record Access Control Point library  BLE_RACP_ENABLED - 记录访问控制点库 选了默认值0，即不启用
  
 
 #ifndef BLE_RACP_ENABLED
 #define BLE_RACP_ENABLED 0
 #endif
 
-// <e> NRF_BLE_CONN_PARAMS_ENABLED - ble_conn_params - Initiating and executing a connection parameters negotiation procedure
+// <e> NRF_BLE_CONN_PARAMS_ENABLED - ble_conn_params - Initiating and executing a connection parameters negotiation procedure  NRF_BLE_CONN_PARAMS_ENABLED - 发起和执行连接参数协商过程 选了默认值0，即不启用
 //==========================================================
 #ifndef NRF_BLE_CONN_PARAMS_ENABLED
 #define NRF_BLE_CONN_PARAMS_ENABLED 0
 #endif
-// <o> NRF_BLE_CONN_PARAMS_MAX_SLAVE_LATENCY_DEVIATION - The largest acceptable deviation in slave latency. 
+// <o> NRF_BLE_CONN_PARAMS_MAX_SLAVE_LATENCY_DEVIATION - The largest acceptable deviation in slave latency.  最大可接受的从机时延偏差 选了默认值0，即0
 // <i> The largest deviation (+ or -) from the requested slave latency that will not be renegotiated.
 
 #ifndef NRF_BLE_CONN_PARAMS_MAX_SLAVE_LATENCY_DEVIATION
-#define NRF_BLE_CONN_PARAMS_MAX_SLAVE_LATENCY_DEVIATION 0
+#define NRF_BLE_CONN_PARAMS_MAX_SLAVE_LATENCY_DEVIATION 499
 #endif
 
-// <o> NRF_BLE_CONN_PARAMS_MAX_SUPERVISION_TIMEOUT_DEVIATION - The largest acceptable deviation (in 10 ms units) in supervision timeout. 
+// <o> NRF_BLE_CONN_PARAMS_MAX_SUPERVISION_TIMEOUT_DEVIATION - The largest acceptable deviation (in 10 ms units) in supervision timeout.  最大可接受的监督超时偏差 选了默认值65535，即65535
 // <i> The largest deviation (+ or -, in 10 ms units) from the requested supervision timeout that will not be renegotiated.
 
 #ifndef NRF_BLE_CONN_PARAMS_MAX_SUPERVISION_TIMEOUT_DEVIATION
@@ -1224,26 +1224,26 @@
 
 // </e>
 
-// <q> NRF_BLE_QWR_ENABLED  - nrf_ble_qwr - Queued writes support module (prepare/execute write)
+// <q> NRF_BLE_QWR_ENABLED  - nrf_ble_qwr - Queued writes support module (prepare/execute write)  NRF_BLE_QWR_ENABLED - 队列写支持模块（准备/执行写） 选了默认值0，即不启用
  
 
 #ifndef NRF_BLE_QWR_ENABLED
 #define NRF_BLE_QWR_ENABLED 0
 #endif
 
-// <e> PEER_MANAGER_ENABLED - peer_manager - Peer Manager
+// <e> PEER_MANAGER_ENABLED - peer_manager - Peer Manager  PEER_MANAGER_ENABLED - 对等管理器 选了默认值0，即不启用  
 //==========================================================
 #ifndef PEER_MANAGER_ENABLED
 #define PEER_MANAGER_ENABLED 0
 #endif
-// <o> PM_MAX_REGISTRANTS  
+// <o> PM_MAX_REGISTRANTS  最大注册数 选了默认值3，即3
 // <i> Number of event handlers that can be registered.
 
 #ifndef PM_MAX_REGISTRANTS
 #define PM_MAX_REGISTRANTS 3
 #endif
 
-// <o> PM_FLASH_BUFFERS  
+// <o> PM_FLASH_BUFFERS  闪存缓冲区 选了默认值8，即8
 // <i> Number of internal buffers for flash operations.
 // <i> Decrease this value to lower RAM usage.
 
@@ -1259,154 +1259,154 @@
 // <h> nRF_BLE_Services 
 
 //==========================================================
-// <q> BLE_ANCS_C_ENABLED  - ble_ancs_c - Apple Notification Service Client
+// <q> BLE_ANCS_C_ENABLED  - ble_ancs_c - Apple Notification Service Client  BLE_ANCS_C_ENABLED - 苹果通知服务客户端 选了默认值0，即不启用
  
 
 #ifndef BLE_ANCS_C_ENABLED
 #define BLE_ANCS_C_ENABLED 0
 #endif
 
-// <q> BLE_ANS_C_ENABLED  - ble_ans_c - Alert Notification Service Client
+// <q> BLE_ANS_C_ENABLED  - ble_ans_c - Alert Notification Service Client  BLE_ANS_C_ENABLED - 警报通知服务客户端 选了默认值0，即不启用
  
 
 #ifndef BLE_ANS_C_ENABLED
 #define BLE_ANS_C_ENABLED 0
 #endif
 
-// <q> BLE_BAS_C_ENABLED  - ble_bas_c - Battery Service Client
+// <q> BLE_BAS_C_ENABLED  - ble_bas_c - Battery Service Client  BLE_BAS_C_ENABLED - 电池服务客户端 选了默认值0，即不启用
  
 
 #ifndef BLE_BAS_C_ENABLED
 #define BLE_BAS_C_ENABLED 0
 #endif
 
-// <q> BLE_BAS_ENABLED  - ble_bas - Battery Service
+// <q> BLE_BAS_ENABLED  - ble_bas - Battery Service  BLE_BAS_ENABLED - 电池服务 选了默认值0，即不启用
  
 
 #ifndef BLE_BAS_ENABLED
 #define BLE_BAS_ENABLED 0
 #endif
 
-// <q> BLE_CSCS_ENABLED  - ble_cscs - Cycling Speed and Cadence Service
+// <q> BLE_CSCS_ENABLED  - ble_cscs - Cycling Speed and Cadence Service  BLE_CSCS_ENABLED - 骑行速度和踏频服务 选了默认值0，即不启用
  
 
 #ifndef BLE_CSCS_ENABLED
 #define BLE_CSCS_ENABLED 0
 #endif
 
-// <q> BLE_CTS_C_ENABLED  - ble_cts_c - Current Time Service Client
+// <q> BLE_CTS_C_ENABLED  - ble_cts_c - Current Time Service Client  BLE_CTS_C_ENABLED - 当前时间服务客户端 选了默认值0，即不启用
  
 
 #ifndef BLE_CTS_C_ENABLED
 #define BLE_CTS_C_ENABLED 0
 #endif
 
-// <q> BLE_DIS_ENABLED  - ble_dis - Device Information Service
+// <q> BLE_DIS_ENABLED  - ble_dis - Device Information Service  BLE_DIS_ENABLED - 设备信息服务 选了默认值0，即不启用
  
 
 #ifndef BLE_DIS_ENABLED
 #define BLE_DIS_ENABLED 0
 #endif
 
-// <q> BLE_GLS_ENABLED  - ble_gls - Glucose Service
+// <q> BLE_GLS_ENABLED  - ble_gls - Glucose Service  BLE_GLS_ENABLED - 葡萄糖服务 选了默认值0，即不启用
  
 
 #ifndef BLE_GLS_ENABLED
 #define BLE_GLS_ENABLED 0
 #endif
 
-// <q> BLE_HIDS_ENABLED  - ble_hids - Human Interface Device Service
+// <q> BLE_HIDS_ENABLED  - ble_hids - Human Interface Device Service  BLE_HIDS_ENABLED - 人机接口设备服务 选了默认值0，即不启用
  
 
 #ifndef BLE_HIDS_ENABLED
 #define BLE_HIDS_ENABLED 0
 #endif
 
-// <q> BLE_HRS_C_ENABLED  - ble_hrs_c - Heart Rate Service Client
+// <q> BLE_HRS_C_ENABLED  - ble_hrs_c - Heart Rate Service Client  BLE_HRS_C_ENABLED - 心率服务客户端 选了默认值0，即不启用         
  
 
 #ifndef BLE_HRS_C_ENABLED
 #define BLE_HRS_C_ENABLED 0
 #endif
 
-// <q> BLE_HRS_ENABLED  - ble_hrs - Heart Rate Service
+// <q> BLE_HRS_ENABLED  - ble_hrs - Heart Rate Service  BLE_HRS_ENABLED - 心率服务 选了默认值0，即不启用
  
 
 #ifndef BLE_HRS_ENABLED
 #define BLE_HRS_ENABLED 0
 #endif
 
-// <q> BLE_HTS_ENABLED  - ble_hts - Health Thermometer Service
+// <q> BLE_HTS_ENABLED  - ble_hts - Health Thermometer Service  BLE_HTS_ENABLED - 健康温度计服务 选了默认值0，即不启用
  
 
 #ifndef BLE_HTS_ENABLED
 #define BLE_HTS_ENABLED 0
 #endif
 
-// <q> BLE_IAS_C_ENABLED  - ble_ias_c - Immediate Alert Service Client
+// <q> BLE_IAS_C_ENABLED  - ble_ias_c - Immediate Alert Service Client  BLE_IAS_C_ENABLED - 立即警报服务客户端 选了默认值0，即不启用
  
 
 #ifndef BLE_IAS_C_ENABLED
 #define BLE_IAS_C_ENABLED 0
 #endif
 
-// <q> BLE_IAS_ENABLED  - ble_ias - Immediate Alert Service
+// <q> BLE_IAS_ENABLED  - ble_ias - Immediate Alert Service  BLE_IAS_ENABLED - 立即警报服务 选了默认值0，即不启用
  
 
 #ifndef BLE_IAS_ENABLED
 #define BLE_IAS_ENABLED 0
 #endif
 
-// <q> BLE_LBS_C_ENABLED  - ble_lbs_c - Nordic LED Button Service Client
+// <q> BLE_LBS_C_ENABLED  - ble_lbs_c - Nordic LED Button Service Client  BLE_LBS_C_ENABLED - 北欧LED按钮服务客户端 选了默认值0，即不启用
  
 
 #ifndef BLE_LBS_C_ENABLED
 #define BLE_LBS_C_ENABLED 0
 #endif
 
-// <q> BLE_LBS_ENABLED  - ble_lbs - LED Button Service
+// <q> BLE_LBS_ENABLED  - ble_lbs - LED Button Service  BLE_LBS_ENABLED - 按钮服务 选了默认值0，即不启用
  
 
 #ifndef BLE_LBS_ENABLED
 #define BLE_LBS_ENABLED 0
 #endif
 
-// <q> BLE_LLS_ENABLED  - ble_lls - Link Loss Service
+// <q> BLE_LLS_ENABLED  - ble_lls - Link Loss Service  BLE_LLS_ENABLED - 链接丢失服务 选了默认值0，即不启用
  
 
 #ifndef BLE_LLS_ENABLED
 #define BLE_LLS_ENABLED 0
 #endif
 
-// <q> BLE_NUS_C_ENABLED  - ble_nus_c - Nordic UART Central Service
+// <q> BLE_NUS_C_ENABLED  - ble_nus_c - Nordic UART Central Service  BLE_NUS_C_E    NABLED - 北欧UART中心服务 选了默认值1，即1
  
 
 #ifndef BLE_NUS_C_ENABLED
-#define BLE_NUS_C_ENABLED 1
+#define BLE_NUS_C_ENABLED 0        
 #endif
 
-// <q> BLE_NUS_ENABLED  - ble_nus - Nordic UART Service
+// <q> BLE_NUS_ENABLED  - ble_nus - Nordic UART Service  BLE_NUS_ENABLED - 北欧UART服务 选了默认值0，即不启用
  
 
 #ifndef BLE_NUS_ENABLED
 #define BLE_NUS_ENABLED 0
 #endif
 
-// <q> BLE_RSCS_C_ENABLED  - ble_rscs_c - Running Speed and Cadence Client
+// <q> BLE_RSCS_C_ENABLED  - ble_rscs_c - Running Speed and Cadence Client  BLE_RSCS_C_ENABLED - 跑步速度和踏频客户端 选了默认值0，即不启用
  
 
 #ifndef BLE_RSCS_C_ENABLED
 #define BLE_RSCS_C_ENABLED 0
 #endif
 
-// <q> BLE_RSCS_ENABLED  - ble_rscs - Running Speed and Cadence Service
+// <q> BLE_RSCS_ENABLED  - ble_rscs - Running Speed and Cadence Service  BLE_RSCS_ENABLED - 跑步速度和踏频服务 选了默认值0，即不启用
  
 
 #ifndef BLE_RSCS_ENABLED
 #define BLE_RSCS_ENABLED 0
 #endif
 
-// <q> BLE_TPS_ENABLED  - ble_tps - TX Power Service
+// <q> BLE_TPS_ENABLED  - ble_tps - TX Power Service  BLE_TPS_ENABLED - 发射功率服务 选了默认值0，即不启用  
  
 
 #ifndef BLE_TPS_ENABLED
@@ -1419,12 +1419,12 @@
 // <h> nRF_Core 
 
 //==========================================================
-// <e> NRF_MPU_ENABLED - nrf_mpu - Module for MPU
+// <e> NRF_MPU_ENABLED - nrf_mpu - Module for MPU  NRF_MPU_ENABLED - 模块用于MPU 选了默认值0，即不启用
 //==========================================================
 #ifndef NRF_MPU_ENABLED
 #define NRF_MPU_ENABLED 0
 #endif
-// <q> NRF_MPU_CLI_CMDS  - Enable CLI commands specific to the module
+// <q> NRF_MPU_CLI_CMDS  - Enable CLI commands specific to the module  NRF_MPU_CLI_CMDS - 启用模块特定CLI命令 选了默认值1，即1
  
 
 #ifndef NRF_MPU_CLI_CMDS
@@ -1433,12 +1433,12 @@
 
 // </e>
 
-// <e> NRF_STACK_GUARD_ENABLED - nrf_stack_guard - Module for Protecting Stack
+// <e> NRF_STACK_GUARD_ENABLED - nrf_stack_guard - Module for Protecting Stack  NRF_STACK_GUARD_ENABLED - 模块用于保护堆栈 选了默认值0，即不启用
 //==========================================================
 #ifndef NRF_STACK_GUARD_ENABLED
 #define NRF_STACK_GUARD_ENABLED 0
 #endif
-// <o> NRF_STACK_GUARD_CONFIG_SIZE  - Size of stack guard
+// <o> NRF_STACK_GUARD_CONFIG_SIZE  - Size of stack guard  NRF_STACK_GUARD_CONFIG_SIZE - 堆栈保护大小 选了默认值7，即7
  
 // <5=> 32 bytes 
 // <6=> 64 bytes 
@@ -1461,12 +1461,12 @@
 // <h> nRF_Crypto 
 
 //==========================================================
-// <e> NRF_CRYPTO_ENABLED - nrf_crypto - Cryptography library
+// <e> NRF_CRYPTO_ENABLED - nrf_crypto - Cryptography library  NRF_CRYPTO_ENABLED - 加密库 选了默认值0，即不启用
 //==========================================================
 #ifndef NRF_CRYPTO_ENABLED
 #define NRF_CRYPTO_ENABLED 0
 #endif
-// <q> NRF_CRYPTO_BACKEND_CC310_LIB  - Enable the ARM Cryptocell CC310 backend
+// <q> NRF_CRYPTO_BACKEND_CC310_LIB  - Enable the ARM Cryptocell CC310 backend  NRF_CRYPTO_BACKEND_CC310_LIB - 启用ARM Cryptocell CC310后端 选了默认值1，即1
  
 
 // <i> The hardware-accelerated cryptography backend is available only on nRF52840.
@@ -1475,14 +1475,14 @@
 #define NRF_CRYPTO_BACKEND_CC310_LIB 1
 #endif
 
-// <e> NRF_CRYPTO_BACKEND_MICRO_ECC - Enable the micro-ecc software backend
+// <e> NRF_CRYPTO_BACKEND_MICRO_ECC - Enable the micro-ecc software backend  NRF_CRYPTO_BACKEND_MICRO_ECC - 启用micro-ecc软件后端 选了默认值0，即不启用
 
 // <i> The micro-ecc library provides a software implementation of ECC cryptography for nRF5 Series devices.
 //==========================================================
 #ifndef NRF_CRYPTO_BACKEND_MICRO_ECC
 #define NRF_CRYPTO_BACKEND_MICRO_ECC 0
 #endif
-// <q> NRF_CRYPTO_BACKEND_MICRO_ECC_SHA256  - Enable SHA256
+// <q> NRF_CRYPTO_BACKEND_MICRO_ECC_SHA256  - Enable SHA256  NRF_CRYPTO_BACKEND_MICRO_ECC_SHA256 - 启用SHA256 选了默认值1，即1
  
 
 // <i> Enable SHA256 cryptographic hash functionality.
@@ -1492,7 +1492,7 @@
 #define NRF_CRYPTO_BACKEND_MICRO_ECC_SHA256 1
 #endif
 
-// <q> NRF_CRYPTO_BACKEND_MICRO_ECC_RNG  - Enable random number generator
+// <q> NRF_CRYPTO_BACKEND_MICRO_ECC_RNG  - Enable random number generator  NRF_CRYPTO_BACKEND_MICRO_ECC_RNG - 启用随机数生成器 选了默认值0，即不启用
  
 
 // <i> Enable random number generation.
@@ -1516,14 +1516,14 @@
 // <h> ble_dfu - Device Firmware Update
 
 //==========================================================
-// <q> BLE_DFU_ENABLED  - Enable DFU Service.
+// <q> BLE_DFU_ENABLED  - Enable DFU Service.  BLE_DFU_ENABLED - 启用DFU服务 选了默认值0，即不启用
  
 
 #ifndef BLE_DFU_ENABLED
 #define BLE_DFU_ENABLED 0
 #endif
 
-// <q> NRF_DFU_BLE_BUTTONLESS_SUPPORTS_BONDS  - Buttonless DFU supports bonds.
+// <q> NRF_DFU_BLE_BUTTONLESS_SUPPORTS_BONDS  - Buttonless DFU supports bonds.  NRF_DFU_BLE_BUTTONLESS_SUPPORTS_BONDS - 按钮less DFU支持绑定 选了默认值0，即不启用
  
 
 #ifndef NRF_DFU_BLE_BUTTONLESS_SUPPORTS_BONDS
@@ -1539,12 +1539,12 @@
 // <h> nRF_Drivers 
 
 //==========================================================
-// <e> APP_USBD_ENABLED - app_usbd - USB Device library
+// <e> APP_USBD_ENABLED - app_usbd - USB Device library  APP_USBD_ENABLED - USB设备库 选了默认值0，即不启用     
 //==========================================================
 #ifndef APP_USBD_ENABLED
 #define APP_USBD_ENABLED 0
 #endif
-// <o> APP_USBD_VID - Vendor ID  <0x0000-0xFFFF> 
+// <o> APP_USBD_VID - Vendor ID  <0x0000-0xFFFF>  APP_USBD_VID - 供应商ID 选了默认值0，即0
 
 
 // <i> Vendor ID ordered from USB IF: http://www.usb.org/developers/vendor/
@@ -1553,7 +1553,7 @@
 #define APP_USBD_VID 0
 #endif
 
-// <o> APP_USBD_PID - Product ID  <0x0000-0xFFFF> 
+// <o> APP_USBD_PID - Product ID  <0x0000-0xFFFF>  APP_USBD_PID - 产品ID 选了默认值0，即0
 
 
 // <i> Selected Product ID
@@ -1562,7 +1562,7 @@
 #define APP_USBD_PID 0
 #endif
 
-// <o> APP_USBD_DEVICE_VER_MAJOR - Device version, major part  <0-99> 
+// <o> APP_USBD_DEVICE_VER_MAJOR - Device version, major part  <0-99>  APP_USBD_DEVICE_VER_MAJOR - 设备版本,主部分 选了默认值1，即1
 
 
 // <i> Device version, will be converted automatically to BCD notation. Use just decimal values.
@@ -1571,7 +1571,7 @@
 #define APP_USBD_DEVICE_VER_MAJOR 1
 #endif
 
-// <o> APP_USBD_DEVICE_VER_MINOR - Device version, minor part  <0-99> 
+// <o> APP_USBD_DEVICE_VER_MINOR - Device version, minor part  <0-99>  APP_USBD_DEVICE_VER_MINOR - 设备版本,次部分 选了默认值0，即0
 
 
 // <i> Device version, will be converted automatically to BCD notation. Use just decimal values.
@@ -1580,7 +1580,7 @@
 #define APP_USBD_DEVICE_VER_MINOR 0
 #endif
 
-// <e> APP_USBD_EVENT_QUEUE_ENABLE - Enable event queue
+// <e> APP_USBD_EVENT_QUEUE_ENABLE - Enable event queue  APP_USBD_EVENT_QUEUE_ENABLE - 启用事件队列 选了默认值1，即1
 
 // <i> This is the default configuration when all the events are placed into internal queue.
 // <i> Disable it when external queue is used like app_scheduler or if you wish to process all events inside interrupts.
@@ -1590,7 +1590,7 @@
 #ifndef APP_USBD_EVENT_QUEUE_ENABLE
 #define APP_USBD_EVENT_QUEUE_ENABLE 1
 #endif
-// <o> APP_USBD_EVENT_QUEUE_SIZE - The size of event queue  <16-64> 
+// <o> APP_USBD_EVENT_QUEUE_SIZE - The size of event queue  <16-64>  APP_USBD_EVENT_QUEUE_SIZE - 事件队列大小 选了默认值32，即32
 
 
 // <i> The size of the queue for the events that would be processed in the main loop.
@@ -1601,12 +1601,12 @@
 
 // </e>
 
-// <e> APP_USBD_CONFIG_LOG_ENABLED - Enable logging in the module
+// <e> APP_USBD_CONFIG_LOG_ENABLED - Enable logging in the module  APP_USBD_CONFIG_LOG_ENABLED - 启用日志模块 选了默认值0，即不启用
 //==========================================================
 #ifndef APP_USBD_CONFIG_LOG_ENABLED
 #define APP_USBD_CONFIG_LOG_ENABLED 0
 #endif
-// <o> APP_USBD_CONFIG_LOG_LEVEL  - Default Severity level
+// <o> APP_USBD_CONFIG_LOG_LEVEL  - Default Severity level  APP_USBD_CONFIG_LOG_LEVEL - 默认严重级别 选了默认值3，即Info
  
 // <0=> Off 
 // <1=> Error 
@@ -1618,7 +1618,7 @@
 #define APP_USBD_CONFIG_LOG_LEVEL 3
 #endif
 
-// <o> APP_USBD_CONFIG_INFO_COLOR  - ANSI escape code prefix.
+// <o> APP_USBD_CONFIG_INFO_COLOR  - ANSI escape code prefix.  APP_USBD_CONFIG_INFO_COLOR - ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -1634,7 +1634,7 @@
 #define APP_USBD_CONFIG_INFO_COLOR 0
 #endif
 
-// <o> APP_USBD_CONFIG_DEBUG_COLOR  - ANSI escape code prefix.
+// <o> APP_USBD_CONFIG_DEBUG_COLOR  - ANSI escape code prefix.  APP_USBD_CONFIG_DEBUG_COLOR - ANSI转义码前缀 选了默认值0，即默认
  
 // <0=> Default 
 // <1=> Black 
@@ -1654,12 +1654,12 @@
 
 // </e>
 
-// <e> CLOCK_ENABLED - nrf_drv_clock - CLOCK peripheral driver
+// <e> CLOCK_ENABLED - nrf_drv_clock - CLOCK peripheral driver  CLOCK_ENABLED - CLOCK外设驱动 选了默认值0，即不启用
 //==========================================================
 #ifndef CLOCK_ENABLED
 #define CLOCK_ENABLED 0
 #endif
-// <o> CLOCK_CONFIG_XTAL_FREQ  - HF XTAL Frequency
+// <o> CLOCK_CONFIG_XTAL_FREQ  - HF XTAL Frequency  CLOCK_CONFIG_XTAL_FREQ - HF XTAL频率 选了默认值0，即默认    
  
 // <0=> Default (64 MHz) 
 
@@ -1667,7 +1667,7 @@
 #define CLOCK_CONFIG_XTAL_FREQ 0
 #endif
 
-// <o> CLOCK_CONFIG_LF_SRC  - LF Clock Source
+// <o> CLOCK_CONFIG_LF_SRC  - LF Clock Source  CLOCK_CONFIG_LF_SRC - LF时钟源 选了默认值1，即XTAL
  
 // <0=> RC 
 // <1=> XTAL 
@@ -1677,7 +1677,7 @@
 #define CLOCK_CONFIG_LF_SRC 1
 #endif
 
-// <o> CLOCK_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> CLOCK_CONFIG_IRQ_PRIORITY  - Interrupt priority  CLOCK_CONFIG_IRQ_PRIORITY - 中断优先级 选了默认值7，即7
  
 
 // <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
@@ -1696,12 +1696,12 @@
 
 // </e>
 
-// <e> COMP_ENABLED - nrf_drv_comp - COMP peripheral driver
+// <e> COMP_ENABLED - nrf_drv_comp - COMP peripheral driver  COMP_ENABLED - COMP外设驱动 选了默认值0，即不启用
 //==========================================================
 #ifndef COMP_ENABLED
 #define COMP_ENABLED 0
 #endif
-// <o> COMP_CONFIG_REF  - Reference voltage
+// <o> COMP_CONFIG_REF  - Reference voltage  COMP_CONFIG_REF - 参考电压 选了默认值1，即Internal 1.8V
  
 // <0=> Internal 1.2V 
 // <1=> Internal 1.8V 
@@ -1713,7 +1713,7 @@
 #define COMP_CONFIG_REF 1
 #endif
 
-// <o> COMP_CONFIG_MAIN_MODE  - Main mode
+// <o> COMP_CONFIG_MAIN_MODE  - Main mode  COMP_CONFIG_MAIN_MODE - 主模式 选了默认值0，即Single ended
  
 // <0=> Single ended 
 // <1=> Differential 
@@ -1722,7 +1722,7 @@
 #define COMP_CONFIG_MAIN_MODE 0
 #endif
 
-// <o> COMP_CONFIG_SPEED_MODE  - Speed mode
+// <o> COMP_CONFIG_SPEED_MODE  - Speed mode  COMP_CONFIG_SPEED_MODE - 速度模式 选了默认值2，即High speed
  
 // <0=> Low power 
 // <1=> Normal 
@@ -1732,7 +1732,7 @@
 #define COMP_CONFIG_SPEED_MODE 2
 #endif
 
-// <o> COMP_CONFIG_HYST  - Hystheresis
+// <o> COMP_CONFIG_HYST  - Hystheresis  COMP_CONFIG_HYST - 滞后 选了默认值0，即No
  
 // <0=> No 
 // <1=> 50mV 
@@ -1741,7 +1741,7 @@
 #define COMP_CONFIG_HYST 0
 #endif
 
-// <o> COMP_CONFIG_ISOURCE  - Current Source
+// <o> COMP_CONFIG_ISOURCE  - Current Source  COMP_CONFIG_ISOURCE - 电流源 选了默认值0，即Off
  
 // <0=> Off 
 // <1=> 2.5 uA 
@@ -1752,7 +1752,7 @@
 #define COMP_CONFIG_ISOURCE 0
 #endif
 
-// <o> COMP_CONFIG_INPUT  - Analog input
+// <o> COMP_CONFIG_INPUT  - Analog input  COMP_CONFIG_INPUT - 模拟输入 选了默认值0，即0
  
 // <0=> 0 
 // <1=> 1 
@@ -1767,7 +1767,7 @@
 #define COMP_CONFIG_INPUT 0
 #endif
 
-// <o> COMP_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> COMP_CONFIG_IRQ_PRIORITY  - Interrupt priority  COMP_CONFIG_IRQ_PRIORITY - 中断优先级 选了默认值7，即7
  
 
 // <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
@@ -1786,24 +1786,24 @@
 
 // </e>
 
-// <q> EGU_ENABLED  - nrf_drv_swi - SWI(EGU) peripheral driver
+// <q> EGU_ENABLED  - nrf_drv_swi - SWI(EGU) peripheral driver  EGU_ENABLED - SWI(EGU)外设驱动 选了默认值0，即不启用
  
 
 #ifndef EGU_ENABLED
 #define EGU_ENABLED 0
 #endif
 
-// <e> GPIOTE_ENABLED - nrf_drv_gpiote - GPIOTE peripheral driver
+// <e> GPIOTE_ENABLED - nrf_drv_gpiote - GPIOTE peripheral driver  GPIOTE_ENABLED - GPIOTE外设驱动 选了默认值1，即1
 //==========================================================
 #ifndef GPIOTE_ENABLED
 #define GPIOTE_ENABLED 1
 #endif
-// <o> GPIOTE_CONFIG_NUM_OF_LOW_POWER_EVENTS - Number of lower power input pins 
+// <o> GPIOTE_CONFIG_NUM_OF_LOW_POWER_EVENTS - Number of lower power input pins  GPIOTE_CONFIG_NUM_OF_LOW_POWER_EVENTS - 低功耗输入引脚数量 选了默认值4，即4
 #ifndef GPIOTE_CONFIG_NUM_OF_LOW_POWER_EVENTS
 #define GPIOTE_CONFIG_NUM_OF_LOW_POWER_EVENTS 4
 #endif
 
-// <o> GPIOTE_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> GPIOTE_CONFIG_IRQ_PRIORITY  - Interrupt priority  GPIOTE_CONFIG_IRQ_PRIORITY - 中断优先级 选了默认值7，即7   
  
 
 // <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
@@ -1822,45 +1822,45 @@
 
 // </e>
 
-// <e> I2S_ENABLED - nrf_drv_i2s - I2S peripheral driver
+// <e> I2S_ENABLED - nrf_drv_i2s - I2S peripheral driver  I2S_ENABLED - I2S外设驱动 选了默认值0，即不启用
 //==========================================================
 #ifndef I2S_ENABLED
 #define I2S_ENABLED 0
 #endif
-// <o> I2S_CONFIG_SCK_PIN - SCK pin  <0-31> 
+// <o> I2S_CONFIG_SCK_PIN - SCK pin  <0-31>  I2S_CONFIG_SCK_PIN - SCK引脚 选了默认值31，即31
 
 
 #ifndef I2S_CONFIG_SCK_PIN
 #define I2S_CONFIG_SCK_PIN 31
 #endif
 
-// <o> I2S_CONFIG_LRCK_PIN - LRCK pin  <1-31> 
+// <o> I2S_CONFIG_LRCK_PIN - LRCK pin  <1-31>  I2S_CONFIG_LRCK_PIN - LRCK引脚 选了默认值30，即30
 
 
 #ifndef I2S_CONFIG_LRCK_PIN
 #define I2S_CONFIG_LRCK_PIN 30
 #endif
 
-// <o> I2S_CONFIG_MCK_PIN - MCK pin 
+// <o> I2S_CONFIG_MCK_PIN - MCK pin  I2S_CONFIG_MCK_PIN - MCK引脚 选了默认值255，即255
 #ifndef I2S_CONFIG_MCK_PIN
 #define I2S_CONFIG_MCK_PIN 255
 #endif
 
-// <o> I2S_CONFIG_SDOUT_PIN - SDOUT pin  <0-31> 
+// <o> I2S_CONFIG_SDOUT_PIN - SDOUT pin  <0-31>  I2S_CONFIG_SDOUT_PIN - SDOUT引脚 选了默认值29，即29
 
 
 #ifndef I2S_CONFIG_SDOUT_PIN
 #define I2S_CONFIG_SDOUT_PIN 29
 #endif
 
-// <o> I2S_CONFIG_SDIN_PIN - SDIN pin  <0-31> 
+// <o> I2S_CONFIG_SDIN_PIN - SDIN pin  <0-31>  I2S_CONFIG_SDIN_PIN - SDIN引脚 选了默认值28，即28
 
 
 #ifndef I2S_CONFIG_SDIN_PIN
 #define I2S_CONFIG_SDIN_PIN 28
 #endif
 
-// <o> I2S_CONFIG_MASTER  - Mode
+// <o> I2S_CONFIG_MASTER  - Mode  I2S_CONFIG_MASTER - 模式 选了默认值0，即Master
  
 // <0=> Master 
 // <1=> Slave 
@@ -1869,7 +1869,7 @@
 #define I2S_CONFIG_MASTER 0
 #endif
 
-// <o> I2S_CONFIG_FORMAT  - Format
+// <o> I2S_CONFIG_FORMAT  - Format  I2S_CONFIG_FORMAT - 格式 选了默认值0，即I2S
  
 // <0=> I2S 
 // <1=> Aligned 
@@ -1878,7 +1878,7 @@
 #define I2S_CONFIG_FORMAT 0
 #endif
 
-// <o> I2S_CONFIG_ALIGN  - Alignment
+// <o> I2S_CONFIG_ALIGN  - Alignment  I2S_CONFIG_ALIGN - 对齐 选了默认值0，即Left
  
 // <0=> Left 
 // <1=> Right 
@@ -1887,7 +1887,7 @@
 #define I2S_CONFIG_ALIGN 0
 #endif
 
-// <o> I2S_CONFIG_SWIDTH  - Sample width (bits)
+// <o> I2S_CONFIG_SWIDTH  - Sample width (bits)  I2S_CONFIG_SWIDTH - 采样宽度(位) 选了默认值1，即16
  
 // <0=> 8 
 // <1=> 16 
@@ -1897,7 +1897,7 @@
 #define I2S_CONFIG_SWIDTH 1
 #endif
 
-// <o> I2S_CONFIG_CHANNELS  - Channels
+// <o> I2S_CONFIG_CHANNELS  - Channels  I2S_CONFIG_CHANNELS - 通道 选了默认值1，即Left
  
 // <0=> Stereo 
 // <1=> Left 
@@ -1907,7 +1907,7 @@
 #define I2S_CONFIG_CHANNELS 1
 #endif
 
-// <o> I2S_CONFIG_MCK_SETUP  - MCK behavior
+// <o> I2S_CONFIG_MCK_SETUP  - MCK behavior  I2S_CONFIG_MCK_SETUP - MCK行为 选了默认值536870912，即32MHz/6  
  
 // <0=> Disabled 
 // <2147483648=> 32MHz/2 
@@ -1968,12 +1968,12 @@
 
 // </e>
 
-// <e> LPCOMP_ENABLED - nrf_drv_lpcomp - LPCOMP peripheral driver
+// <e> LPCOMP_ENABLED - nrf_drv_lpcomp - LPCOMP peripheral driver  LPCOMP_ENABLED - LPCOMP外设驱动 选了默认值0，即不启用
 //==========================================================
 #ifndef LPCOMP_ENABLED
 #define LPCOMP_ENABLED 0
 #endif
-// <o> LPCOMP_CONFIG_REFERENCE  - Reference voltage
+// <o> LPCOMP_CONFIG_REFERENCE  - Reference voltage  LPCOMP_CONFIG_REFERENCE - 参考电压 选了默认值3，即Supply 3/8
  
 // <0=> Supply 1/8 
 // <1=> Supply 2/8 
@@ -1997,7 +1997,7 @@
 #define LPCOMP_CONFIG_REFERENCE 3
 #endif
 
-// <o> LPCOMP_CONFIG_DETECTION  - Detection
+// <o> LPCOMP_CONFIG_DETECTION  - Detection  LPCOMP_CONFIG_DETECTION - 检测 选了默认值2，即Down
  
 // <0=> Crossing 
 // <1=> Up 
@@ -2007,7 +2007,7 @@
 #define LPCOMP_CONFIG_DETECTION 2
 #endif
 
-// <o> LPCOMP_CONFIG_INPUT  - Analog input
+// <o> LPCOMP_CONFIG_INPUT  - Analog input  LPCOMP_CONFIG_INPUT - 模拟输入 选了默认值0，即0
  
 // <0=> 0 
 // <1=> 1 
@@ -2022,17 +2022,15 @@
 #define LPCOMP_CONFIG_INPUT 0
 #endif
 
-// <q> LPCOMP_CONFIG_HYST  - Hysteresis
+// <q> LPCOMP_CONFIG_HYST  - Hysteresis  LPCOMP_CONFIG_HYST - 滞后 选了默认值0，即No
  
 
 #ifndef LPCOMP_CONFIG_HYST
 #define LPCOMP_CONFIG_HYST 0
 #endif
 
-// <o> LPCOMP_CONFIG_IRQ_PRIORITY  - Interrupt priority
- 
-
-// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <o> LPCOMP_CONFIG_IRQ_PRIORITY  - Interrupt priority  LPCOMP_CONFIG_IRQ_PRIORITY - 中断优先级 选了默认值7，即7   
+// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice   SoftDevice保留的优先级
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 
@@ -2048,12 +2046,12 @@
 
 // </e>
 
-// <e> PDM_ENABLED - nrf_drv_pdm - PDM peripheral driver
+// <e> PDM_ENABLED - nrf_drv_pdm - PDM peripheral driver  PDM_ENABLED - PDM外设驱动作用是实现模拟信号到数字信号的转换 选了默认值0，即不启用
 //==========================================================
 #ifndef PDM_ENABLED
 #define PDM_ENABLED 0
 #endif
-// <o> PDM_CONFIG_MODE  - Mode
+// <o> PDM_CONFIG_MODE  - Mode  PDM_CONFIG_MODE - 模式 选了默认值1，即Mono 单声道
  
 // <0=> Stereo 
 // <1=> Mono 
@@ -2062,7 +2060,7 @@
 #define PDM_CONFIG_MODE 1
 #endif
 
-// <o> PDM_CONFIG_EDGE  - Edge
+// <o> PDM_CONFIG_EDGE  - Edge  PDM_CONFIG_EDGE - 边缘 选了默认值0，即Left falling 左下降
  
 // <0=> Left falling 
 // <1=> Left rising 
@@ -2071,7 +2069,7 @@
 #define PDM_CONFIG_EDGE 0
 #endif
 
-// <o> PDM_CONFIG_CLOCK_FREQ  - Clock frequency
+// <o> PDM_CONFIG_CLOCK_FREQ  - Clock frequency  PDM_CONFIG_CLOCK_FREQ - 时钟频率 选了默认值138412032，即1032k  1032k是默认值
  
 // <134217728=> 1000k 
 // <138412032=> 1032k (default) 
@@ -2081,10 +2079,10 @@
 #define PDM_CONFIG_CLOCK_FREQ 138412032
 #endif
 
-// <o> PDM_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> PDM_CONFIG_IRQ_PRIORITY  - Interrupt priority        PDM_CONFIG_IRQ_PRIORITY - 中断优先级 选了默认值7，即7
  
 
-// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice   SoftDevice保留的优先级
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 
@@ -2107,15 +2105,15 @@
 #define PERIPHERAL_RESOURCE_SHARING_ENABLED 0
 #endif
 
-// <e> POWER_ENABLED - nrf_drv_power - POWER peripheral driver
+// <e> POWER_ENABLED - nrf_drv_power - POWER peripheral driver   POWER外设驱动用来管理电源，调节电压等，选了默认值1，即启用
 //==========================================================
 #ifndef POWER_ENABLED
-#define POWER_ENABLED 1
+#define POWER_ENABLED 0 
 #endif
-// <o> POWER_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> POWER_CONFIG_IRQ_PRIORITY  - Interrupt priority        POWER_CONFIG_IRQ_PRIORITY - 中断优先级 选了默认值7，即7
  
 
-// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice   SoftDevice保留的优先级
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 
@@ -2129,7 +2127,7 @@
 #define POWER_CONFIG_IRQ_PRIORITY 7
 #endif
 
-// <q> POWER_CONFIG_DEFAULT_DCDCEN  - The default configuration of main DCDC regulator
+// <q> POWER_CONFIG_DEFAULT_DCDCEN  - The default configuration of main DCDC regulator   主DCDC调节器的默认配置
  
 
 // <i> This settings means only that components for DCDC regulator are installed and it can be enabled.
@@ -2138,7 +2136,7 @@
 #define POWER_CONFIG_DEFAULT_DCDCEN 0
 #endif
 
-// <q> POWER_CONFIG_DEFAULT_DCDCENHV  - The default configuration of High Voltage DCDC regulator
+// <q> POWER_CONFIG_DEFAULT_DCDCENHV  - The default configuration of High Voltage DCDC regulator   高电压DCDC调节器的默认配置
  
 
 // <i> This settings means only that components for DCDC regulator are installed and it can be enabled.
@@ -2149,47 +2147,47 @@
 
 // </e>
 
-// <q> PPI_ENABLED  - nrf_drv_ppi - PPI peripheral driver
+// <q> PPI_ENABLED  - nrf_drv_ppi - PPI peripheral driver   PPI外设驱动用来管理中断，选了默认值0，即不启用
  
 
 #ifndef PPI_ENABLED
 #define PPI_ENABLED 0
 #endif
 
-// <e> PWM_ENABLED - nrf_drv_pwm - PWM peripheral driver
+// <e> PWM_ENABLED - nrf_drv_pwm - PWM peripheral driver   PWM外设驱动，用来产生PWM信号，选了默认值0，即不启用
 //==========================================================
 #ifndef PWM_ENABLED
 #define PWM_ENABLED 0
 #endif
-// <o> PWM_DEFAULT_CONFIG_OUT0_PIN - Out0 pin  <0-31> 
+// <o> PWM_DEFAULT_CONFIG_OUT0_PIN - Out0 pin  <0-31>  Out0引脚  <0-31>  选了默认值31，即31
 
 
 #ifndef PWM_DEFAULT_CONFIG_OUT0_PIN
 #define PWM_DEFAULT_CONFIG_OUT0_PIN 31
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_OUT1_PIN - Out1 pin  <0-31> 
+// <o> PWM_DEFAULT_CONFIG_OUT1_PIN - Out1 pin  <0-31>  Out1引脚  <0-31>  选了默认值31，即31
 
 
 #ifndef PWM_DEFAULT_CONFIG_OUT1_PIN
 #define PWM_DEFAULT_CONFIG_OUT1_PIN 31
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_OUT2_PIN - Out2 pin  <0-31> 
+// <o> PWM_DEFAULT_CONFIG_OUT2_PIN - Out2 pin  <0-31>  Out2引脚  <0-31>  选了默认值31，即31
 
 
 #ifndef PWM_DEFAULT_CONFIG_OUT2_PIN
 #define PWM_DEFAULT_CONFIG_OUT2_PIN 31
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_OUT3_PIN - Out3 pin  <0-31> 
+// <o> PWM_DEFAULT_CONFIG_OUT3_PIN - Out3 pin  <0-31>  Out3引脚  <0-31>  选了默认值31，即31
 
 
 #ifndef PWM_DEFAULT_CONFIG_OUT3_PIN
 #define PWM_DEFAULT_CONFIG_OUT3_PIN 31
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_BASE_CLOCK  - Base clock
+// <o> PWM_DEFAULT_CONFIG_BASE_CLOCK  - Base clock  基时钟  选了默认值4，即4MHz
  
 // <0=> 16 MHz 
 // <1=> 8 MHz 
@@ -2204,7 +2202,7 @@
 #define PWM_DEFAULT_CONFIG_BASE_CLOCK 4
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_COUNT_MODE  - Count mode
+// <o> PWM_DEFAULT_CONFIG_COUNT_MODE  - Count mode  计数模式  选了默认值0，即Up
  
 // <0=> Up 
 // <1=> Up and Down 
@@ -2213,12 +2211,12 @@
 #define PWM_DEFAULT_CONFIG_COUNT_MODE 0
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_TOP_VALUE - Top value 
+// <o> PWM_DEFAULT_CONFIG_TOP_VALUE - Top value  Top值  选了默认值1000，即1000
 #ifndef PWM_DEFAULT_CONFIG_TOP_VALUE
 #define PWM_DEFAULT_CONFIG_TOP_VALUE 1000
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_LOAD_MODE  - Load mode
+// <o> PWM_DEFAULT_CONFIG_LOAD_MODE  - Load mode  加载模式  选了默认值0，即Common
  
 // <0=> Common 
 // <1=> Grouped 
@@ -2229,7 +2227,7 @@
 #define PWM_DEFAULT_CONFIG_LOAD_MODE 0
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_STEP_MODE  - Step mode
+// <o> PWM_DEFAULT_CONFIG_STEP_MODE  - Step mode  步进模式  选了默认值0，即Auto
  
 // <0=> Auto 
 // <1=> Triggered 
@@ -2238,10 +2236,10 @@
 #define PWM_DEFAULT_CONFIG_STEP_MODE 0
 #endif
 
-// <o> PWM_DEFAULT_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> PWM_DEFAULT_CONFIG_IRQ_PRIORITY  - Interrupt priority  中断优先级  选了默认值7，即7
  
 
-// <i> Priorities 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <i> Priorities 0,1,4,5 (nRF52) are reserved for SoftDevice   SoftDevice保留的优先级
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 
@@ -2255,28 +2253,28 @@
 #define PWM_DEFAULT_CONFIG_IRQ_PRIORITY 7
 #endif
 
-// <q> PWM0_ENABLED  - Enable PWM0 instance
+// <q> PWM0_ENABLED  - Enable PWM0 instance  启用PWM0实例
  
 
 #ifndef PWM0_ENABLED
 #define PWM0_ENABLED 0
 #endif
 
-// <q> PWM1_ENABLED  - Enable PWM1 instance
+// <q> PWM1_ENABLED  - Enable PWM1 instance  启用PWM1实例
  
 
 #ifndef PWM1_ENABLED
 #define PWM1_ENABLED 0
 #endif
 
-// <q> PWM2_ENABLED  - Enable PWM2 instance
+// <q> PWM2_ENABLED  - Enable PWM2 instance  启用PWM2实例
  
 
 #ifndef PWM2_ENABLED
 #define PWM2_ENABLED 0
 #endif
 
-// <q> PWM3_ENABLED  - Enable PWM3 instance
+// <q> PWM3_ENABLED  - Enable PWM3 instance  启用PWM3实例
  
 
 #ifndef PWM3_ENABLED
@@ -2285,12 +2283,12 @@
 
 // </e>
 
-// <e> QDEC_ENABLED - nrf_drv_qdec - QDEC peripheral driver
+// <e> QDEC_ENABLED - nrf_drv_qdec - QDEC peripheral driver   QDEC外设驱动
 //==========================================================
 #ifndef QDEC_ENABLED
 #define QDEC_ENABLED 0
 #endif
-// <o> QDEC_CONFIG_REPORTPER  - Report period
+// <o> QDEC_CONFIG_REPORTPER  - Report period  报告周期
  
 // <0=> 10 Samples 
 // <1=> 40 Samples 
@@ -2305,7 +2303,7 @@
 #define QDEC_CONFIG_REPORTPER 0
 #endif
 
-// <o> QDEC_CONFIG_SAMPLEPER  - Sample period
+// <o> QDEC_CONFIG_SAMPLEPER  - Sample period  采样周期  选了默认值7，即16384us
  
 // <0=> 128 us 
 // <1=> 256 us 
@@ -2320,33 +2318,33 @@
 #define QDEC_CONFIG_SAMPLEPER 7
 #endif
 
-// <o> QDEC_CONFIG_PIO_A - A pin  <0-31> 
+// <o> QDEC_CONFIG_PIO_A - A pin  <0-31>  A引脚  <0-31>  选了默认值31，即31
 
 
 #ifndef QDEC_CONFIG_PIO_A
 #define QDEC_CONFIG_PIO_A 31
 #endif
 
-// <o> QDEC_CONFIG_PIO_B - B pin  <0-31> 
+// <o> QDEC_CONFIG_PIO_B - B pin  <0-31>  B引脚  <0-31>  选了默认值31，即31
 
 
 #ifndef QDEC_CONFIG_PIO_B
 #define QDEC_CONFIG_PIO_B 31
 #endif
 
-// <o> QDEC_CONFIG_PIO_LED - LED pin  <0-31> 
+// <o> QDEC_CONFIG_PIO_LED - LED pin  <0-31>  LED引脚  <0-31>  选了默认值31，即31
 
 
 #ifndef QDEC_CONFIG_PIO_LED
 #define QDEC_CONFIG_PIO_LED 31
 #endif
 
-// <o> QDEC_CONFIG_LEDPRE - LED pre 
+// <o> QDEC_CONFIG_LEDPRE - LED pre 选了默认值511，即511
 #ifndef QDEC_CONFIG_LEDPRE
 #define QDEC_CONFIG_LEDPRE 511
 #endif
 
-// <o> QDEC_CONFIG_LEDPOL  - LED polarity
+// <o> QDEC_CONFIG_LEDPOL  - LED polarity  选了默认值1，即Active high，高电平有效，led灯亮
  
 // <0=> Active low 
 // <1=> Active high 
@@ -2355,24 +2353,24 @@
 #define QDEC_CONFIG_LEDPOL 1
 #endif
 
-// <q> QDEC_CONFIG_DBFEN  - Debouncing enable
+// <q> QDEC_CONFIG_DBFEN  - Debouncing enable  选了默认值0，即不启用
  
 
 #ifndef QDEC_CONFIG_DBFEN
 #define QDEC_CONFIG_DBFEN 0
 #endif
 
-// <q> QDEC_CONFIG_SAMPLE_INTEN  - Sample ready interrupt enable
+// <q> QDEC_CONFIG_SAMPLE_INTEN  - Sample ready interrupt enable  选了默认值0，即不启用
  
 
 #ifndef QDEC_CONFIG_SAMPLE_INTEN
 #define QDEC_CONFIG_SAMPLE_INTEN 0
 #endif
 
-// <o> QDEC_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> QDEC_CONFIG_IRQ_PRIORITY  - Interrupt priority  选了默认值7，即7
  
 
-// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice   SoftDevice保留的优先级
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 
@@ -2388,27 +2386,27 @@
 
 // </e>
 
-// <e> RNG_ENABLED - nrf_drv_rng - RNG peripheral driver
+// <e> RNG_ENABLED - nrf_drv_rng - RNG peripheral driver   RNG外设驱动，用来生成随机数，选了默认值0，即不启用
 //==========================================================
 #ifndef RNG_ENABLED
 #define RNG_ENABLED 0
 #endif
-// <q> RNG_CONFIG_ERROR_CORRECTION  - Error correction
+// <q> RNG_CONFIG_ERROR_CORRECTION  - Error correction  选了默认值0，即不启用
  
 
 #ifndef RNG_CONFIG_ERROR_CORRECTION
 #define RNG_CONFIG_ERROR_CORRECTION 0
 #endif
 
-// <o> RNG_CONFIG_POOL_SIZE - Pool size 
+// <o> RNG_CONFIG_POOL_SIZE - Pool size  选了默认值32，即32
 #ifndef RNG_CONFIG_POOL_SIZE
 #define RNG_CONFIG_POOL_SIZE 32
 #endif
 
-// <o> RNG_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> RNG_CONFIG_IRQ_PRIORITY  - Interrupt priority  选了默认值7，即7
  
 
-// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice   SoftDevice保留的优先级
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 
@@ -2424,29 +2422,29 @@
 
 // </e>
 
-// <e> RTC_ENABLED - nrf_drv_rtc - RTC peripheral driver
+// <e> RTC_ENABLED - nrf_drv_rtc - RTC peripheral driver   RTC外设驱动，用来计时，选了默认值0，即不启用
 //==========================================================
 #ifndef RTC_ENABLED
 #define RTC_ENABLED 0
 #endif
-// <o> RTC_DEFAULT_CONFIG_FREQUENCY - Frequency  <16-32768> 
+// <o> RTC_DEFAULT_CONFIG_FREQUENCY - Frequency  <16-32768>  选了默认值32768，即32768 即32768Hz
 
 
 #ifndef RTC_DEFAULT_CONFIG_FREQUENCY
 #define RTC_DEFAULT_CONFIG_FREQUENCY 32768
 #endif
 
-// <q> RTC_DEFAULT_CONFIG_RELIABLE  - Ensures safe compare event triggering
+// <q> RTC_DEFAULT_CONFIG_RELIABLE  - Ensures safe compare event triggering  选了默认值0，即不启用
  
 
 #ifndef RTC_DEFAULT_CONFIG_RELIABLE
 #define RTC_DEFAULT_CONFIG_RELIABLE 0
 #endif
 
-// <o> RTC_DEFAULT_CONFIG_IRQ_PRIORITY  - Interrupt priority
+// <o> RTC_DEFAULT_CONFIG_IRQ_PRIORITY  - Interrupt priority  选了默认值7，即7
  
 
-// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice
+// <i> Priorities 0,2 (nRF51) and 0,1,4,5 (nRF52) are reserved for SoftDevice   SoftDevice保留的优先级
 // <0=> 0 (highest) 
 // <1=> 1 
 // <2=> 2 
@@ -2460,40 +2458,40 @@
 #define RTC_DEFAULT_CONFIG_IRQ_PRIORITY 7
 #endif
 
-// <q> RTC0_ENABLED  - Enable RTC0 instance
+// <q> RTC0_ENABLED  - Enable RTC0 instance  启用RTC0实例
  
 
 #ifndef RTC0_ENABLED
 #define RTC0_ENABLED 0
 #endif
 
-// <q> RTC1_ENABLED  - Enable RTC1 instance
+// <q> RTC1_ENABLED  - Enable RTC1 instance  启用RTC1实例
  
 
 #ifndef RTC1_ENABLED
 #define RTC1_ENABLED 0
 #endif
 
-// <q> RTC2_ENABLED  - Enable RTC2 instance
+// <q> RTC2_ENABLED  - Enable RTC2 instance  启用RTC2实例
  
 
 #ifndef RTC2_ENABLED
 #define RTC2_ENABLED 0
 #endif
 
-// <o> NRF_MAXIMUM_LATENCY_US - Maximum possible time[us] in highest priority interrupt 
+// <o> NRF_MAXIMUM_LATENCY_US - Maximum possible time[us] in highest priority interrupt  选了默认值2000，即2000us
 #ifndef NRF_MAXIMUM_LATENCY_US
 #define NRF_MAXIMUM_LATENCY_US 2000
 #endif
 
 // </e>
 
-// <e> SAADC_ENABLED - nrf_drv_saadc - SAADC peripheral driver      翻译：SAADC_ENABLED - nrf_drv_saadc - SAADC外设驱动
+// <e> SAADC_ENABLED - nrf_drv_saadc - SAADC peripheral driver     SAADC外设驱动
 //==========================================================
 #ifndef SAADC_ENABLED
 #define SAADC_ENABLED 1
 #endif
-// <o> SAADC_CONFIG_RESOLUTION  - Resolution    翻译：SAADC_CONFIG_RESOLUTION - 分辨率
+// <o> SAADC_CONFIG_RESOLUTION  - Resolution    分辨率
  
 // <0=> 8 bit 
 // <1=> 10 bit 
@@ -2504,7 +2502,7 @@
 #define SAADC_CONFIG_RESOLUTION 2
 #endif
 
-// <o> SAADC_CONFIG_OVERSAMPLE  - Sample period    翻译：SAADC_CONFIG_OVERSAMPLE - 采样周期
+// <o> SAADC_CONFIG_OVERSAMPLE  - Sample period    采样周期
  
 // <0=> Disabled 
 // <1=> 2x 
@@ -2540,7 +2538,7 @@
 // <6=> 6 
 // <7=> 7 
 
-#ifndef SAADC_CONFIG_IRQ_PRIORITY
+#ifndef SAADC_CONFIG_IRQ_PRIORITY   irq中断优先级
 #define SAADC_CONFIG_IRQ_PRIORITY 7
 #endif
 
@@ -2751,7 +2749,7 @@
 // <8=> 62.5 kHz 
 // <9=> 31.25 kHz 
 
-#ifndef TIMER_DEFAULT_CONFIG_FREQUENCY
+#ifndef TIMER_DEFAULT_CONFIG_FREQUENCY      定时器默认频率是16MHz
 #define TIMER_DEFAULT_CONFIG_FREQUENCY 0
 #endif
 
@@ -2760,7 +2758,7 @@
 // <0=> Timer 
 // <1=> Counter 
 
-#ifndef TIMER_DEFAULT_CONFIG_MODE
+#ifndef TIMER_DEFAULT_CONFIG_MODE      定时器默认模式是Timer
 #define TIMER_DEFAULT_CONFIG_MODE 0
 #endif
 
@@ -2771,7 +2769,7 @@
 // <2=> 24 bit 
 // <3=> 32 bit 
 
-#ifndef TIMER_DEFAULT_CONFIG_BIT_WIDTH
+#ifndef TIMER_DEFAULT_CONFIG_BIT_WIDTH      定时器默认位宽是16位 
 #define TIMER_DEFAULT_CONFIG_BIT_WIDTH 0
 #endif
 
@@ -4018,14 +4016,14 @@
 #define NRF_PWR_MGMT_CONFIG_FPU_SUPPORT_ENABLED 1
 #endif
 
-// <q> NRF_PWR_MGMT_CONFIG_AUTO_SHUTDOWN_RETRY  - Blocked shutdown procedure will be retried every second.
+// <q> NRF_PWR_MGMT_CONFIG_AUTO_SHUTDOWN_RETRY  - Blocked shutdown procedure will be retried every second.  自动关机重试
  
 
 #ifndef NRF_PWR_MGMT_CONFIG_AUTO_SHUTDOWN_RETRY
 #define NRF_PWR_MGMT_CONFIG_AUTO_SHUTDOWN_RETRY 0
 #endif
 
-// <q> NRF_PWR_MGMT_CONFIG_USE_SCHEDULER  - Module will use @ref app_scheduler.
+// <q> NRF_PWR_MGMT_CONFIG_USE_SCHEDULER  - Module will use @ref app_scheduler.  模块将使用@ref app_scheduler
  
 
 #ifndef NRF_PWR_MGMT_CONFIG_USE_SCHEDULER
@@ -4033,7 +4031,7 @@
 #endif
 
 // <o> NRF_PWR_MGMT_CONFIG_HANDLER_PRIORITY_COUNT - The number of priorities for module handlers. 
-// <i> The number of stages of the shutdown process.
+// <i> The number of stages of the shutdown process.  关机过程的优先级数
 
 #ifndef NRF_PWR_MGMT_CONFIG_HANDLER_PRIORITY_COUNT
 #define NRF_PWR_MGMT_CONFIG_HANDLER_PRIORITY_COUNT 3
@@ -8192,22 +8190,22 @@
 #define NRF_SDH_BLE_GAP_EVENT_LENGTH 3
 #endif
 
-// <o> NRF_SDH_BLE_GATT_MAX_MTU_SIZE - Static maximum MTU size. 
+// <o> NRF_SDH_BLE_GATT_MAX_MTU_SIZE - Static maximum MTU size.     gatt是蓝牙的属性表，mtu是最大传输单元，静态最大传输单元大小，固定为23
 #ifndef NRF_SDH_BLE_GATT_MAX_MTU_SIZE
 #define NRF_SDH_BLE_GATT_MAX_MTU_SIZE 23
 #endif
 
-// <o> NRF_SDH_BLE_GATTS_ATTR_TAB_SIZE - Attribute Table size in bytes. The size must be a multiple of 4. 
+// <o> NRF_SDH_BLE_GATTS_ATTR_TAB_SIZE - Attribute Table size in bytes. The size must be a multiple of 4.  属性表大小，必须是4的倍数定义为1408
 #ifndef NRF_SDH_BLE_GATTS_ATTR_TAB_SIZE
 #define NRF_SDH_BLE_GATTS_ATTR_TAB_SIZE 1408
 #endif
 
-// <o> NRF_SDH_BLE_VS_UUID_COUNT - The number of vendor-specific UUIDs. 
+// <o> NRF_SDH_BLE_VS_UUID_COUNT - The number of vendor-specific UUIDs.  供应商特定UUID的数量
 #ifndef NRF_SDH_BLE_VS_UUID_COUNT
 #define NRF_SDH_BLE_VS_UUID_COUNT 0
 #endif
 
-// <q> NRF_SDH_BLE_SERVICE_CHANGED  - Include the Service Changed characteristic in the Attribute Table.
+// <q> NRF_SDH_BLE_SERVICE_CHANGED  - Include the Service Changed characteristic in the Attribute Table.  在属性表中包含服务更改特征
  
 
 #ifndef NRF_SDH_BLE_SERVICE_CHANGED
@@ -8220,7 +8218,7 @@
 // <h> BLE Observers - Observers and priority levels
 
 //==========================================================
-// <o> NRF_SDH_BLE_OBSERVER_PRIO_LEVELS - Total number of priority levels for BLE observers. 
+// <o> NRF_SDH_BLE_OBSERVER_PRIO_LEVELS - Total number of priority levels for BLE observers.  BLE观察者的优先级数
 // <i> This setting configures the number of priority levels available for BLE event handlers.
 // <i> The priority level of a handler determines the order in which it receives events, with respect to other handlers.
 
@@ -8477,10 +8475,17 @@
 #endif
 
 // <o> NRF_BLE_GATT_BLE_OBSERVER_PRIO  
-// <i> Priority with which BLE events are dispatched to the GATT module.
+// <i> Priority with which BLE events are dispatched to the GATT module.    
 
 #ifndef NRF_BLE_GATT_BLE_OBSERVER_PRIO
 #define NRF_BLE_GATT_BLE_OBSERVER_PRIO 2
+#endif
+
+// <o> NRF_BLE_GATT_LINK_COUNT  
+// <i> Number of GATT links supported. Set to 1 for single connection central mode.
+
+#ifndef NRF_BLE_GATT_LINK_COUNT
+#define NRF_BLE_GATT_LINK_COUNT 1
 #endif
 
 // <o> NRF_BLE_QWR_BLE_OBSERVER_PRIO  
@@ -8731,4 +8736,5 @@
 
 // <<< end of configuration section >>>
 #endif //SDK_CONFIG_H
+
 
